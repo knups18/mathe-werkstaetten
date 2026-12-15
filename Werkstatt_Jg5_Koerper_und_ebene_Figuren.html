@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klassenarbeitswerkstatt: Gut verpackt – Körper und ebene Figuren (Klasse 5)</title>
+<style>
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:#1d2733;background:#f4f7fb;line-height:1.45}
+header.top{background:#1f4e79;color:#fff;padding:.6rem 1rem;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header.top .ttl{font-weight:700;font-size:1.05rem;margin-bottom:.4rem}
+nav{display:flex;flex-wrap:wrap;gap:.4rem}
+nav button{background:#2d6aa3;color:#fff;border:2px solid transparent;border-radius:10px;padding:.5rem .9rem;font-size:1rem;cursor:pointer;min-height:44px}
+nav button.on{background:#fff;color:#1f4e79;font-weight:700}
+nav button:disabled{opacity:.45;cursor:default}
+main{max-width:1000px;margin:0 auto;padding:1rem}
+.card{background:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin:0 0 1rem;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h1{font-size:1.6rem;margin:.2rem 0 .8rem}
+h2{font-size:1.3rem;margin:.2rem 0 .6rem}
+h3{font-size:1.1rem;margin:.8rem 0 .4rem}
+.btn{display:inline-block;background:#1f4e79;color:#fff;border:none;border-radius:12px;padding:.75rem 1.2rem;font-size:1.05rem;cursor:pointer;min-height:52px;margin:.25rem .3rem .25rem 0;font-family:inherit}
+.btn.sec{background:#e6eef7;color:#1f4e79}
+.btn.warn{background:#fff3e0;color:#8a4500;border:2px solid #f0b060}
+.btn.ok{background:#1b7a2f}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{min-height:40px;padding:.45rem .8rem;font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.note{background:#fff8e1;border-left:5px solid #f2b705;padding:.6rem .8rem;border-radius:8px;margin:.6rem 0}
+.info{background:#e8f1fb;border-left:5px solid #2d6aa3;padding:.6rem .8rem;border-radius:8px;margin:.6rem 0}
+input[type=text]{font-size:1.1rem;padding:.55rem .7rem;border:2px solid #9db3c8;border-radius:10px;font-family:inherit}
+input.num{width:5.5rem;text-align:center}
+input.co{width:3.6rem;text-align:center}
+input:focus{outline:3px solid #ffbf47;border-color:#1f4e79}
+.progress{height:14px;background:#dde6ef;border-radius:8px;overflow:hidden;margin:.4rem 0 1rem}
+.progress>div{height:100%;background:#2d8a4e;transition:width .3s}
+.task-text{font-size:1.12rem;margin-bottom:.6rem}
+.fig{display:block;margin:.4rem auto;max-width:100%;height:auto;background:#fff}
+.figrow{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;align-items:flex-end}
+.figbox{text-align:center}
+.figbox .cap{font-weight:700;margin-top:.2rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.opt{background:#f0f4f9;border:2px solid #b8c9da;border-radius:12px;padding:.65rem 1rem;font-size:1.05rem;cursor:pointer;min-height:50px;text-align:left;font-family:inherit;color:inherit}
+.opt.sel{background:#d6e8fb;border-color:#1f4e79;font-weight:700;box-shadow:inset 0 0 0 2px #1f4e79}
+.opts.col{flex-direction:column}
+.opts.col .opt{width:100%}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;border:2px solid #e2e9f1;border-radius:12px;padding:.5rem .7rem;margin:.45rem 0}
+.mrow .ml{min-width:3rem;font-weight:600}
+.mrow.bad{border-color:#e08a2e;background:#fff7ee}
+.mrow.good{border-color:#5bb174;background:#f2fbf4}
+.mrow .opts{margin:0}
+table.chk{border-collapse:collapse;margin:.5rem 0;width:100%}
+table.chk th,table.chk td{border:1px solid #c5d3e0;padding:.45rem;text-align:center}
+table.chk td:first-child,table.chk th:first-child{text-align:left}
+table.chk input[type=checkbox]{width:30px;height:30px;cursor:pointer}
+table.chk td.bad{background:#fff1e0}
+.numrow{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:.5rem 0}
+.numrow label{display:flex;align-items:center;gap:.4rem;font-size:1.1rem}
+.numrow .bad input{border-color:#e08a2e;background:#fff7ee}
+.taphint{font-size:.95rem;color:#45607a;margin:.2rem 0}
+svg.tap{cursor:crosshair;touch-action:manipulation;border:2px solid #b8c9da;border-radius:8px}
+.gl{stroke:#d3e1ee;stroke-width:1}
+.ax{stroke:#1d2733;stroke-width:1.6}
+.ln{stroke:#1d2733;stroke-width:2.2;fill:none}
+.lnb{stroke:#1565c0;stroke-width:2.6;fill:none}
+.lng{stroke:#1b7a2f;stroke-width:2.6;fill:none}
+.lbl{font:600 15px "Segoe UI",Arial,sans-serif;fill:#1d2733}
+.lbls{font:13px "Segoe UI",Arial,sans-serif;fill:#1d2733}
+.fb{border-radius:10px;padding:.7rem .9rem;margin:.7rem 0;font-size:1.05rem}
+.fb.ok{background:#e7f6ea;border:2px solid #5bb174}
+.fb.no{background:#fff3e6;border:2px solid #e8a04f}
+.fb.hint{background:#eef4fb;border:2px solid #8fb2d6}
+.fb.sol{background:#f6f2fb;border:2px solid #b49ad6}
+.steps li{margin:.25rem 0}
+.actions{display:flex;flex-wrap:wrap;gap:.2rem;margin-top:.6rem}
+.lvl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+.lvl button{border:2px solid #b8c9da;background:#fff;border-radius:12px;padding:.5rem .8rem;font-size:1rem;cursor:pointer;min-height:56px;min-width:9.5rem;font-family:inherit;color:inherit}
+.lvl button .st{color:#d18a00;font-size:1.1rem;display:block;letter-spacing:1px}
+.lvl button.on{border-color:#1f4e79;background:#e3eefa;font-weight:700}
+.lvl button:disabled{opacity:.4;cursor:default}
+.complist{display:flex;flex-direction:column;gap:.35rem}
+.complist button{text-align:left;background:#fff;border:2px solid #d0dce8;border-radius:10px;padding:.55rem .8rem;font-size:1rem;cursor:pointer;font-family:inherit;color:inherit;min-height:48px}
+.complist button.on{border-color:#1f4e79;background:#e3eefa;font-weight:700}
+.area-h{font-weight:700;color:#1f4e79;margin:.8rem 0 .2rem}
+.pr-layout{display:grid;grid-template-columns:300px 1fr;gap:1rem;align-items:start}
+@media(max-width:860px){.pr-layout{grid-template-columns:1fr}}
+.s-green{color:#1b7a2f;font-weight:700}
+.s-orange{color:#c25400;font-weight:700}
+.s-red{color:#c62828;font-weight:700}
+.s-grey{color:#6b7785;font-style:italic}
+table.cl{border-collapse:collapse;width:100%;margin:.3rem 0 1rem}
+table.cl th,table.cl td{border:1px solid #c5d3e0;padding:.5rem;vertical-align:top;text-align:left}
+table.cl th{background:#eef3f8}
+.tr{font-size:.85rem;color:#45607a}
+.review-item{border-top:2px solid #e2e9f1;padding-top:.7rem;margin-top:.7rem}
+.ol{text-decoration:overline}
+.tag{display:inline-block;background:#e3eefa;color:#1f4e79;border-radius:8px;padding:.1rem .5rem;font-size:.85rem;margin-left:.3rem}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.hidden{display:none!important}
+.warnempty{color:#a34a00;font-weight:600;margin:.4rem 0}
+#leaveNote{font-size:.85rem;opacity:.9;margin-top:.3rem}
+@media print{
+ header.top,.noprint,nav{display:none!important}
+ body{background:#fff;font-size:12pt}
+ main{max-width:none;padding:0}
+ .card{box-shadow:none;padding:0;margin:0 0 .5rem}
+ section:not(.printme){display:none!important}
+ table.cl{page-break-inside:auto}
+ table.cl tr{page-break-inside:avoid}
+ h3{break-after:avoid;page-break-after:avoid}
+ .stage img{height:40px!important}
+ table.cl th,table.cl td{padding:.25rem .4rem}
+ .s-green,.s-orange,.s-red{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.card{overflow-x:auto}
+.ref-grid table.cl{font-size:.8rem;table-layout:fixed}
+.ref-grid table.cl td,.ref-grid table.cl th{padding:.3rem;word-break:break-word;hyphens:auto}
+@media print{.card{overflow:visible}}
+
+.board{margin:.3rem 0}
+.boardsvg{border:2px solid #b8c9da;border-radius:8px;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.tools{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.tbtn{background:#eef3f8;border:2px solid #b8c9da;border-radius:10px;padding:.45rem .7rem;font-size:1rem;min-height:44px;cursor:pointer;font-family:inherit;color:inherit}
+.tbtn.on{background:#ffe9b8;border-color:#d18a00;font-weight:700}
+.tbtn:disabled{opacity:.4}
+
+.boardhelp{font-size:.95rem;color:#2d4a63;background:#eef5fb;border-radius:8px;padding:.3rem .6rem;margin:.3rem 0}.boardhelp ul{margin:.2rem 0;padding-left:1.2rem}
+
+.stage{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl">Klassenarbeitswerkstatt Mathe 5 · Gut verpackt – Körper und ebene Figuren</div>
+  <nav>
+    <button data-s="start">Start</button>
+    <button data-s="test">Standortbestimmung</button>
+    <button data-s="check">Meine Checkliste</button>
+    <button data-s="practice">Üben</button>
+    <button data-s="ref">Nachschlagen</button>
+  </nav>
+  <div id="leaveNote">Hinweis: Nichts wird gespeichert. Beim Schließen oder Neuladen ist alles weg – sichere deine Checkliste vorher als PDF.</div>
+</header>
+<main>
+<div id="jsWarn" style="background:#fff3cd;border:3px solid #e0a800;color:#5a4300;padding:1rem;margin:1rem;border-radius:12px;font-size:1.1rem">
+<b>⚠️ Die Werkstatt kann hier nicht starten.</b><br>Diese Ansicht führt keine Programme (JavaScript) aus – zum Beispiel eine Dateivorschau, eine Vorschau in Padlet oder in einem E-Mail-Programm. Deshalb lässt sich nichts anklicken.<br><br>
+<b>So klappt es:</b> Speichere die Datei auf deinem Gerät und öffne sie direkt in einem Internet-Browser (Chrome, Edge, Firefox oder Safari): <i>Rechtsklick auf die Datei → „Öffnen mit“ → Browser wählen</i>. Auf dem iPad: Werkstatt über den Link in Safari öffnen.
+<div id="jsErr" style="margin-top:.6rem;font-size:.9rem"></div></div>
+<noscript><div style="background:#fdecea;border:3px solid #c62828;padding:1rem;margin:1rem;border-radius:12px">JavaScript ist in diesem Browser ausgeschaltet. Bitte JavaScript erlauben oder einen anderen Browser verwenden.</div></noscript>
+
+<section id="sec-start">
+  <div class="card">
+    <h1>Willkommen in der Klassenarbeitswerkstatt!</h1>
+    <p>Hier bereitest du dich auf die Mathearbeit „Gut verpackt – Körper und ebene Figuren“ vor. Es gibt zwei Bereiche. Du kannst mit jedem davon anfangen.</p>
+    <div class="two">
+      <div class="card" style="background:#f3f8fd">
+        <h2>🧭 Standortbestimmung</h2>
+        <p>Du löst Aufgaben zu allen Themen der Arbeit. Danach bekommst du eine <b>persönliche Checkliste</b>. Sie zeigt dir, was du schon kannst und was du noch üben solltest. Dauer: etwa 30–40 Minuten.</p>
+        <button class="btn" onclick="go('test')">Zur Standortbestimmung</button>
+      </div>
+      <div class="card" style="background:#f3fbf5">
+        <h2>✏️ Üben</h2>
+        <p>Du wählst selbst ein Thema und ein Niveau von ★ bis ★★★★. Zu jeder Aufgabe gibt es einen Hinweis, Lösungsschritte und einen Lösungsweg. Mit „Neue Aufgabe“ bekommst du immer neue Zahlen.</p>
+        <button class="btn" onclick="go('practice')">Zum Üben</button>
+      </div>
+    </div>
+    <h3>Die Niveaus</h3>
+    <p>★ Einstieg · ★★ Basis · ★★★ Klassenarbeitsniveau · ★★★★ Herausforderung</p>
+    <h3>Dein Name (freiwillig)</h3>
+    <p>Wenn du möchtest, schreibe deinen Namen hier hin. Er steht dann auf deiner Checkliste.</p>
+    <input type="text" id="nameInput" autocomplete="off" placeholder="Vorname" aria-label="Name (freiwillig)" style="max-width:320px;width:100%"> <span id="helloName" style="font-weight:700;margin-left:.5rem"></span>
+    <div class="note"><b>Datenschutz:</b> Dein Name, deine Antworten und Ergebnisse bleiben nur in diesem Browserfenster. Nichts wird gespeichert oder verschickt. Wenn du die Seite schließt oder neu lädst, ist alles weg. Drucke deine Checkliste vorher aus oder speichere sie als PDF.</div>
+    <p class="tr">Du brauchst Papier, Bleistift und dein Geodreieck. Viele Aufgaben kannst du direkt auf dem Bildschirm lösen: Im Koordinatensystem tippst du Punkte an. Parallelen, Senkrechte und Abstände zeichnest du mit dem Finger oder der Maus – mit einem digitalen Geodreieck (📐), das du verschieben und drehen kannst.</p>
+  </div>
+</section>
+<section id="sec-test" class="hidden"></section>
+<section id="sec-check" class="hidden"></section>
+<section id="sec-practice" class="hidden"></section>
+<section id="sec-ref" class="hidden"><div class="card"><h1>Nachschlagen</h1><p>Die wichtigsten Regeln und Schreibweisen auf einen Blick.</p></div><div id="refBody"></div></section>
+</main>
+<script>
+window.addEventListener("error",function(e){var d=document.getElementById("jsErr");if(d){d.textContent="Technischer Fehler: "+e.message;document.getElementById("jsWarn").style.display="";}});
+const PLANTS={"PLANT1": "data:image/png;base64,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", "PLANT2": "data:image/png;base64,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", "PLANT3": "data:image/png;base64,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", "PLANT4": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAACZCAAAAADrp1CGAAAW6UlEQVR42r2bZ2BUxd6Hn93NZtN7CAmEEJr0KkV6Ebk0RQELoHBpoqCooGJB8XpBQQH1olwFUVAELCBioYMKIl2IBOk1hCSEdEI2m/29H85uCAImu3Lf/ZLsOTPnmZkz/7r/MYn/z4/Z244ZJ4u96OXjHWzyH0lpNRpMbGx8cx6znnG2q9Cj5MXHMd3oG7FFknT87qBQeKaoAj29wq2EmEG1gXudkhYmGPDBRf8bnKM7ft8ra3U8zR3SMoh7YukY4L3/0eyepnahpKcI/lE/VaXObunwo0E8+j/CvcwwSZoDPT+JYfQ5SUqJZ+H/CDec+DOSioYDRKZJkvbYmFx+T08E4dw6U8zRdtUiSKNGJcB3+q79EOoPwB8K6XEzBSF/QiUA31s+/LkZXZySpMfANM8943E3VRDmA+bKWAHw/UWS9DiYd0uS1lcKP3BTcYOBqad+2nEPAD1yJOkd6JwnSfZm1g90U3Gj4H6npEtDYwHTbkn6L+aVklTyKo3tN1ervETQIeO/8y9Z4E1jdo3tkvQF+HRtMmD5lvybhnuWDqX/Pwe9pdSdj5C4R9KGaq59Z7l14YWbhHuboLfz3Lv0OZ+Afw+Lt1ohYX/+/BjAJ2rkg1WB+ntvDu5QF2i6N89FXFHTLUmx9aHFkhfWnZFyP6gCdzlvjlbJHwNV69ZdcviyJD1KtTd+WLdkogXMvU+72xwda66T/3dw9j0Xt6x38e4AIPDeVSf0eXi4YewmwBuOMu1b+m74G7j8Z/xrBPp9ZXzJWbJqlLGAvaLpaVy7mMCSssapnnWj97ifmwAQss594YNS7TfEdWUMI6+0T5/HfR5uldNzur34e7EkKa8htBh0K7S2G/cW+gOYbCEw3NX8I+ofOpqU4SjJXfHtx/Woc8ojnH18FBDQNVWSNpkJOqqc20kwxOk/vgA1Fu5Ofj8gKlWSVDAYn4hg/8S2bZsCBHznkdxljnSt1VhJl3rB6MvSBhoUSCp+zoLtgzUTt0qyV2fkcSnnmTZX2Zf6GzzTKi+DpWaiL0QfkjaDKUnSJu6SVDwF+qxwN3wEoh67rybQsKHJ2LFNx6+7KB3qOWxFekVxz8CAi1lbFwym2Ql9SNhCu6RptLJLJ4ID55W2O9/eNR/bqwV5m+8AeKtEUtZ/qgNxiyuIexOmSpJ6UO/f93HLZUl6ks7F0jYSS5V+0j+gTp/GwAOSlDEkAGrtlpKbuVTNsYrhfvLhNUnS8wAkFkjKbOy7S9KRQMtcSVLK1lGBUO+M8p+BqCQZI4LJ0lsQ+Oq7fjDBWSHciRAS0iRphw2giUNyjiE01RhBzKfHdn/1erwJ4A1Jf9iMv1Lu0ihqL3e+AO9Lq6sQe9FQDMlFKTl/gSvuiXWdJBV3B2haIOXVwNx7TYk0HQizuTfhOEnHIiBgaoEhkhbq53YjOkXSzmjzQkn2hbcEtIhp8GrujeVuvplO5yRpcxjwYIG01t/UCtOYrcPd0VKt2iaoespYeh94rFiS0kK4V0Po7nKUGl9W/v2uDvP/Qqu0g1Z7JZ2oAcyQjtSCAJOrY8TETxb9kJvbBVoUS/qcxj+1gwFndH7142bGahDdHJL0Bo1U/BjY6tQIgR43xOV+VxfoesFQYExTtrHjg6MB6GS0eoiglZK0y1zXmTLITLUxCQATNIP6uZL0PTUX3w7/2FyQu9aPO6+LS/vwH4NbGLNoc3jF6EigybQuANVf2Xd6zUuLBhK2V5KOJrjWbDdN7MqKd7/OYUWz8dsvSZ9hAoKOSSpuRa+S6+B2NyujjeJMV/5vMyfVpeF6M1ZSWjNc23cmH0u/BANxUf7g1yMe3wOSNBcg7nOnJE1iwXVm91405n7DasdewQz+tANgmVRY2maf5R5JW4CqaZIcnSIvSOMg9l/pZ3670wwQfFyStljA7wfDqnRl3bW4X2y0/dmpi6mbP5vSJx5o/I5dBcurEpZxZQH+a54sOV8FYlOlosXmDnZpEHcbRmdlHcC2XpJWmQk1bMP5vpg/uQZn70mt5CsmL46Hso05Y5rk8g3ytD48NlvKrgkw4Mjy5n68KGkss1zdzg0G7pPkvB3TY5KkrfUhLuMa3A9mXihj9LrjGtHBMPg4/+ymbZ/3q9s7ktbp0nIfzCaIhIBpWZKWUOOEu99LEL7FrlV+dHRIUnEjYJzzGtyeENpkXuG9QmeXQzUIoupFmiwAfs/kSs4xRK/5OREaPWG4TJcHcVuaWyn1g8jmXSKg2nlJh1+GBkvt11FiT8NtB3KNOyXfRuByeApble6cXu8kSVL+LfTUuTrB89w+rvZCe3f4k3Wnu/kHF3cNCQJqfX0g1X4N7lgEhNS8dexP4x8e0dEGtDjnWh0sAA3cXkFGHIv0MC2vDLnw2aqEzTrl1gDUmrjp9ToEVA1wgf1i2j675M+C8Gk3W5k0khVueW/brz3A59+bawLB/VJcNiOIzepbRjFJOjw0kkov7swvzl0bYZ14VlJGRxfLWttQ6gM2OK8W85LvmvdoUsVodM+uMYDFB4g4p9WP3Av0MFyCbT4sV3tedvXaP+f5XEnJg6zY6rapZ2WocX0elpYf/PDwEzty3r3j/lE28E/6s84s1OW0O4Hg+XkqutU1PNMUScXrJli4o8AIKysd0T2MdEpS8ZQg+FmSCm8zmge73uLX9C4T8H1VC1ZdzyLMxvehLyQ5O0GdlTPiwP8jhyRNgUccUn59WmqGhdElkjQZ8F0lZU1qZMK31tBWVDfkVW+U+r2SpCdIyLoO7scaPGgEPOEEb5SWAMyRJOeiiMgUKa0Sky7FE31cUuE8X2CgQ8c64lvtvj1ZKvhXiKEsSu4k9GiZ57an1XUM0JYg4g9LkmYY1mY9QLQR7jdnufRbUERaYWN6OaXMbqbYeJit7+Pw+eaiy1zW2SJJJ8Phof3pUtIlSVoRTMjOa3E/wbuGvHaEnpKOxwBEPXw4/VROFdsm6RVmSgMiD0jOSYT+PpZK6QejaeQ22Ll1CZu+8qsvWxEK/pUHPhAyPnX37An+VGn+1TW4yxNofVKSil82Q0eHZG/uMkh1+w8k+Jg0hK9lbxJzXkWP4z9PLWlUeA9PumO6kvFuKX/i9LJgY6tVsgLNjjmuWczs7qYqZyWp5AWAfk5JUwEshllK2C5nf5Yqo5rPPiWbgr/R0RimOGo9WfqEBW4zOdEhbejsZrcffeI6zkN+ayrvk3S+iwlgohHggN9755qCbXKaVNyGX3Qs6DZd6O/zlvQl1vWOWz9zL86cytB/zRf9TDwsSXmNABqv2pp/fV9lexB9LynzWQInj/Axsk7vAFVytAAaS9LxKJ/tWknr1c2ZJTl78GBJRrgRWZb8PgiofVZyPIt5sSStDYPmZ2/oZ9rrwYuzEqCf1JvHJWm3D/gsUNGTBP0maSH1L2u1GWidI2VVZaFKxjB8+oHcXXf5AaaFriXp6pSkj830ubEX7XwtyvBOdkur/GIz3M57+FoVteErSctomK8vzFBpr6QLlermSsnhEF3bF4DodEmaDvXskuR8mHZ/5bQff6V21Q4zciRpCI9nnJziS+UhNmplaoO1wUHpK1iix8FwxVIDH5SkT83g07arBUwTHZKKmoLfKkN70TTnL4Pl/Cy3gTeZ4iOAuVoSxNAie126SAuJ3q9Hgbck6S0Wu5JI/XYovxZUTpWktX5AQookbbUE/34jXMmXI547lHZm/tKViz+5oCOBAPTJkh6CJZphskxP6UUPlfSF0DOSdoYEHZGUX4fxxdJ3wWDbK0kfGrmCbEm/muIyr4sr/HFGF8AUEglAk8njfYGA1wskbQmh9YWi9hALzZ35t0B/p6S5NCiQjvdliFMlc4IAn2RJ2mlJ/GxSEK3Tpf/Cc0tPO6/BfdXCDBDYvbUpwvXaARJ/dCczx2itGaDRJefdVD4iSZ9yu2TvT9xR6RUYfxe3FUrSQvpIn1m469TKmgDxt791uSwu79dHfDANnd14YbIubTtWuHPK4BF3W4y87FpJyhqPbVteA4DY8xpLsxJJeoGR0iaz71I5p1HlS223DXMlBx+XtCCKMMBIVd89M6MUl97LQuCM7dJV6ax/G/OreUiSMhMZULIjFGiTY29vmiRJupuZ2lc7YLE0jweTJP2j5j5Jh+rH75ekPT0j4dbtm79c+bQFGs7NNHCn2gBNC3VOmRfLCuHM+6sC1HjdSA75HtEAYIK+MUcYjmqP6F9zWjJHesd6t+T4bkQQtbaeWJ3AR65HnNn0yWlJl4abAFqeFy6TDI1bxU+q0ynjKqH47d13W5hgXKb0jR/Pa4cPVL+wjMR8STrV4Ce9SatMrQrhC52/D8wBEGxmSOkq5Uzr06n7EJcf0vCkkBYHlYl8Gj7w4cbf7WWtxJrbYdhuZVWls72wA/hty29Sv0iS3jQ9OtnPtl+f+hM0qlst6LZm3+fDb1uw/rK784YW7udWblv77nQJHY0CU8vIlt8+h08NAPwfzC47xaI+YFvhfArrHq0yE3pao1s4JZW0B3ilpLAlWE3QammxJLljuQOjXxhoAiKw9p/1xh8lF4slobQBvZZush/NlBZtuvDpI93jgLofnymTU97ZDO7UDJig1Mr0su8KHSlJJe2MhMAzAATMKiw7xryPKxur9drxFb/+lRI79dUP4yCm2ntXdF3uIPz6h4L124LqtLq4nyckaXss8Jvy6gHErbvqIT80gqAQBixPrUg+82XAkji+9HuBy/PvpSUhfJnmO0qS7gcSM/QSgM+0q9LWY/xhwJ4d716qWPr08vvtTWBZWXrhpOGDP1CimQxfb8zuCbB9rswEoPv24jJGc0kc1FnqUbbW/sOrofg8VbpHpwJQI1cf41OJLnlSZhO4X5oN3F/Wxhx5ANp+ku1xcnj5yIb0/cO9Xd7uCwTv1mdWIPCk9KMJlqmgA4y6fEU1bH8+mqDFRV7loneFUP1kqQ4HGKEdUYBpolPbfKh2IaM39C+zkFOtWB/b5FXq2zFrWDD03OX6mjqzKkSlLwOwTnPqQxPvOHvBg1cU7cnHTaWZHg9wKef145b3XHFr2HL35ekQ8kdWXSA+U6fq0jP7YjTNCkq7rU4ECF3hGS5rVd2+D/uAf0KVjk8/dRtB7vyyfZIfvZyf+0Dlsz/XoUWuVvtd+cE1c1mIMb4qiy7lXqhwpn1qghnA1iP5YkqOfmkFVUrz2S8SeMzRFXw3DoSPtCeGXm45zmxGQITVPyEuHFo1rj3uC2dFcEm9ILHPs0+8duCSJG2PAwj/xnV3I7Ep+tpKyPJO+J/UKBq6JWXlnfg99vPa37LSTkwxnMc7Xj9ZLm59FB1Xlyqeiw8FgC3YSshvxoU/QhKSlRKDORQecpyLt7oMW+5rfmAOv9cQgGOD2neNBgaWixtjxLQu2zOILh9+u//QjnF0ciVcO1Mz7UwkgHVNyb1Md72AIS4z41ZlDh1+2pfElHJw55vAK5KU+5+OAwfU4S5juAWNeODbmY99cnxxNNHni9sD9NVhf799cv/KhV8YEDhik1vkcxPguXJwm/wgbIO0pLYx2pluBW+4Zv4miDyte4CgjXrOGJn0L1q2nrXu0JM9AHO7d4zX+VsI1ykTuBq31QxE3DvCCvV71+w82u1KFDcBfGJcieVhwF06EVbnkiRdHsfogiJJcrwQ5c6J7xteB3x+KQe38ooXMTq9jN61/zO2yYx1J58OB9MHmgss1HxmS1LeCCMONFI86xe/WZ1XNt4dDGD6trzFNGOp39jYyFGTdyfvLzVYOQWSdKID5mX6AKqkOlrfJUlHOv95yUaBCajdHOvmcnDpsTTIuHzqu/GNACxWW8svDxw9n33p+Dl3vBlIe2d6JbrqfR6TNL+K8fPg8aRDw9/4eOqjnf95hwX8+z37fe7vfpVTyqnoiK6Xagq1VqvWK+/doxl7UiIydg7wxxoclurfKCJuSMDBC5GRBb+u9M0j+/BSfs86t+AdB1mzE5utfzHHlg3AZgj4V8/6wJmi+rHXFHSYrq4Te3Rus1/dAULKmfgFa/MPmS25rmSa5bKRhnIWQFg2VCnIdt0pBgKDoxNDwnvE5gS1BGDFPYseLKdwS8cocbq/VKnC5BcLT5jDkvZ+cbqbeYPDEphbDOQB1mwghaiwEyW+TSvHHQ7wv71jeGBZh5VAqpZbr/Iawbuuo1kzDkmnT15I29h+yPz+UGPFjmlPTtk4+f6k3C/afW2XVHhtn/v4b7lKbHcAq//KPBZL9llvHS/r9N6g5bEIni+3+Kde9WRbOUVz1ievuuJ7g5aHs4gst8YvO5+zN6d4MNBMYrm4naf5xn5TcA616FEurmYEX34Mzr+P+8hZP6D8Sqq3wP++Hwf/ql/O6298jk4wl1YS/JXzkNseiCZh7qwSr1l/zBsdBfSviGt00uXvhUwZ+v7vXrCcy4a6PLKp17lruqbY9UyPg6W7a2iDLrdUuD41u8jnxDbHti+MPTGs8+Dr9LwWR9Ko7ZiG79sFQGjHEQGbkp6qWmCqFGEjN+Sqljmhrn/yci+QPCXP92yJ+1bjn0OuN6Tr4Jg3mjvWbO7v07TdlnWuSgOfImt4pM2W3cVWFN+vJLfwVPzlIxG/fX3vPYElZ5I3Fp+9mGd3kRJv6fbZ3qCP2sZVuMZvNsyXDh68LMfaL2NsCZVDr+oREYJhQQGzr3/p9SBL780jJ6ZKQ4k850EFY31fewTUBSzdnQe7NMvPO/xu1++T8zvuPwPYLmISrkVxGjrBP3pibHGj9EbRnYBFi7Bnxl5/ctdbTHvXrcMWmP50Md1+qc651XuPDaud5Gi4TyUpVQ+YgoMyj1bPOtKsT1zlmCstt3conv2EJwWTU+niwdb/s4AuMvkl36jtDbZ5sPeV3OnTFRjqUdV3IGezvFaWyw9QL9wjnIk9K7zGXcZnmr9HuAjY6zUuj86tPSuhr2kj2eEt7VPu8/UM17otm77xEld4iQseHhAwx6A5Xk4vI4cVDg/PIwwwEePl0YGtedxl8RAXVaoUPf4cgRSTh7gWTUjy0kPKwNrE08MdQeNsB9d6hzuLo67HZ0m6hpWkeUf7g7h4j3FF+dcNKMr/zE9hYKLHuNxC7/SKcw908fxgjt3JXG+0dHEqvpU8xzXpTGq6FziblVubeY4LfjvQecwL3IlTTLB5ccopyFLygRfnrWafq3uHN4eqHBacngcm+VuxOLzBLcuircVz65NKRr43uGZmNhd5jKsUS48q3uA6NWTtDo9xaWdoZ/IGFzzbGlHNY9yaDL823p2/S3LkX/CUljqNHg29w1VS0duebs3PjjLU4h2ugZXN2R7izkC6l4cZa7XC7unWDIFoL3EB/cg956k9ILSJlzhu8y98z0M1dp6IKG9xbRLY7dleKT6Ir9VbnKkqUZ7NbtMu01h/b3Hmf5qKPZvdp3Zza5O3ONraLnmGa0xAEF7jCp37D3gY+/iVeI8LCLR7FCfsnmua2ch7XGS4Z97YnAxzQ7zH+caxusQDXE24+HdwT1lWzfYAF0Olpn8DR1iJ80MPtPQB+oWX2+gvEibnBsCdyfaKZVdSd8az9u+dnSwa649vl+/zTpf7mILlVfxof+nvHtX8MR4st8RMuTEw337mwMr3mkHoCyfLXwNTOWoxeeoPWUCtbj0bH7vYJRou2oziOLsvcHhn0c6UHx2XgPiFXSrwfk3lauETG+xZM3IhJN9Zf+CAba/H3FnT5nsiZfUd8ecOrzZ+jTJ3GxmbWLEArUL7IGnh67VvsJH94rh1XYXT5KaK2pjUkxm5nx20RPbce/jSZUdBSVh4VlaHhOIOjaqu7R9RYWExeWLSnJl+Pv4UOArzM4pqhO7L7OtxMuT/ACSCw8PlF1gyAAAAAElFTkSuQmCC"};
+'use strict';
+/* ---------- Hilfsfunktionen ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LET='ABCDEFGHIJ';
+function parseNum(s){
+  if(s==null)return NaN;
+  let t=String(s).trim().toLowerCase().replace(/\s+/g,'');
+  if(t==='')return NaN;
+  let mm=false;
+  if(t.endsWith('mm')){mm=true;t=t.slice(0,-2);}
+  else if(t.endsWith('cm'))t=t.slice(0,-2);
+  t=t.replace(',','.');
+  if(!/^-?(\d+(\.\d*)?|\.\d+)$/.test(t))return NaN;
+  const v=parseFloat(t);
+  return mm?v/10:v;
+}
+const near=(a,b)=>Math.abs(a-b)<1e-6;
+function stepWords(dx,dy){ // dx nach rechts, dy nach oben (Mathe-Richtung)
+  const p=[];
+  if(dx)p.push(`${Math.abs(dx)} nach ${dx>0?'rechts':'links'}`);
+  if(dy)p.push(`${Math.abs(dy)} nach ${dy>0?'oben':'unten'}`);
+  return p.join(' und ')||'gar nicht';
+}
+/* ---------- SVG ---------- */
+function svgWrap(w,h,inner,cls='fig',extra=''){
+  return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" width="${w}" ${extra} xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+}
+function gridLines(cols,rows,c,ox,oy){
+  let s='';
+  for(let i=0;i<=cols;i++)s+=`<line x1="${ox+i*c}" y1="${oy}" x2="${ox+i*c}" y2="${oy+rows*c}" class="gl"/>`;
+  for(let j=0;j<=rows;j++)s+=`<line x1="${ox}" y1="${oy+j*c}" x2="${ox+cols*c}" y2="${oy+j*c}" class="gl"/>`;
+  return s;
+}
+// Liang-Barsky: Gerade/Strahl durch p mit Richtung d auf Rechteck kürzen
+function clip(px,py,dx,dy,x0,y0,x1,y1,tmin=-1e9,tmax=1e9){
+  const p=[-dx,dx,-dy,dy],q=[px-x0,x1-px,py-y0,y1-py];
+  for(let i=0;i<4;i++){
+    if(p[i]===0){if(q[i]<0)return null;}
+    else{const t=q[i]/p[i];if(p[i]<0){if(t>tmin)tmin=t;}else{if(t<tmax)tmax=t;}}
+  }
+  if(tmin>tmax)return null;
+  return [px+tmin*dx,py+tmin*dy,px+tmax*dx,py+tmax*dy];
+}
+const dot=(x,y,r=4.5,f='#1d2733')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const txt=(x,y,s,cls='lbl',anchor='middle')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}" dominant-baseline="middle">${s}</text>`;
+const cross=(x,y,s=6,col='#1d2733')=>`<path d="M${x-s} ${y-s}L${x+s} ${y+s}M${x-s} ${y+s}L${x+s} ${y-s}" stroke="${col}" stroke-width="2.4"/>`;
+
+/* Kästchengitter: Koordinaten in Kästchen, y nach unten */
+function Grid(cols,rows,c=24,pad=14){
+  const g={cols,rows,c,pad,W:cols*c+2*pad,H:rows*c+2*pad};
+  g.X=x=>pad+x*c; g.Y=y=>pad+y*c;
+  g.bg=()=>''; // kein Karopapier (wie in der Klassenarbeit)
+  g.line=(p,d,cls='ln',ray=false)=>{const r=clip(p[0],p[1],d[0],d[1],0,0,cols,rows,ray?0:-1e9);if(!r)return'';return `<line x1="${g.X(r[0])}" y1="${g.Y(r[1])}" x2="${g.X(r[2])}" y2="${g.Y(r[3])}" class="${cls}"/>`;};
+  g.seg=(a,b,cls='ln',extra='')=>`<line x1="${g.X(a[0])}" y1="${g.Y(a[1])}" x2="${g.X(b[0])}" y2="${g.Y(b[1])}" class="${cls}" ${extra}/>`;
+  g.pt=(p,label,pos='ne',col)=>{const o={ne:[11,-11],nw:[-11,-11],se:[11,12],sw:[-11,12],n:[0,-14],s:[0,15],e:[13,0],w:[-13,0]}[pos]||[11,-11];
+    return dot(g.X(p[0]),g.Y(p[1]),4.5,col)+(label?txt(g.X(p[0])+o[0],g.Y(p[1])+o[1],label):'');};
+  g.snap=(sx,sy)=>{const x=Math.round((sx-pad)/c),y=Math.round((sy-pad)/c);if(x<0||y<0||x>cols||y>rows)return null;return[x,y];};
+  g.svg=(inner,cls='fig',extra='')=>svgWrap(g.W,g.H,g.bg()+inner,cls,extra);
+  return g;
+}
+/* Koordinatensystem: y nach oben */
+function KS(xmax,ymax,u=32){
+  const L=34,T=22,R=22,B=30;
+  const k={xmax,ymax,u,W:L+xmax*u+R,H:T+ymax*u+B};
+  k.X=x=>L+x*u; k.Y=y=>T+(ymax-y)*u;
+  k.bg=()=>{let s=gridLines(xmax,ymax,u,L,T);
+    s+=`<line x1="${k.X(0)}" y1="${k.Y(0)}" x2="${k.X(xmax)+14}" y2="${k.Y(0)}" class="ax"/><path d="M${k.X(xmax)+14} ${k.Y(0)}l-9 -5v10z" fill="#1d2733"/>`;
+    s+=`<line x1="${k.X(0)}" y1="${k.Y(0)}" x2="${k.X(0)}" y2="${k.Y(ymax)-14}" class="ax"/><path d="M${k.X(0)} ${k.Y(ymax)-14}l-5 9h10z" fill="#1d2733"/>`;
+    for(let i=1;i<=xmax;i++)s+=txt(k.X(i),k.Y(0)+15,i,'lbls');
+    for(let j=1;j<=ymax;j++)s+=txt(k.X(0)-12,k.Y(j),j,'lbls');
+    s+=txt(k.X(0)-10,k.Y(0)+14,'0','lbls');
+    s+=txt(k.X(xmax)+12,k.Y(0)-12,'x','lbl')+txt(k.X(0)+14,k.Y(ymax)-10,'y','lbl');
+    return s;};
+  k.pt=(x,y,label,col='#1d2733')=>cross(k.X(x),k.Y(y),6,col)+(label?txt(k.X(x)+13,k.Y(y)-13,label,'lbl'):'');
+  k.poly=(pts,closed=false,cls='ln')=>`<polyline points="${pts.map(p=>k.X(p[0])+','+k.Y(p[1])).join(' ')}${closed?' '+k.X(pts[0][0])+','+k.Y(pts[0][1]):''}" class="${cls}"/>`;
+  k.snap=(sx,sy)=>{const x=Math.round((sx-L)/u),y=Math.round(ymax-(sy-T)/u);if(x<0||y<0||x>xmax||y>ymax)return null;return[x,y];};
+  k.svg=(inner,cls='fig',extra='')=>svgWrap(k.W,k.H,k.bg()+inner,cls,extra);
+  return k;
+}
+
+/* ---------- 3D-Körper (Schrägbild, Kavalierprojektion) ---------- */
+function body3D(V,F,opt={}){
+  const k=opt.k??0.5,a=Math.PI/4,kc=k*Math.cos(a),ks=k*Math.sin(a);
+  const P=V.map(([x,y,z])=>[x+z*kc,y+z*ks]);
+  const C=[0,1,2].map(i=>V.reduce((s,v)=>s+v[i],0)/V.length);
+  const D=[-kc,-ks,1];
+  const sub=(p,q)=>[p[0]-q[0],p[1]-q[1],p[2]-q[2]];
+  const crs=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
+  const dt=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+  const vis=F.map(f=>{let n=crs(sub(V[f[1]],V[f[0]]),sub(V[f[2]],V[f[0]]));
+    const fc=[0,1,2].map(i=>f.reduce((s,j)=>s+V[j][i],0)/f.length);
+    if(dt(n,sub(fc,C))<0)n=n.map(v=>-v);return dt(n,D)<-1e-9;});
+  const E=new Map();
+  F.forEach((f,fi)=>f.forEach((v,i)=>{const w=f[(i+1)%f.length];const key=Math.min(v,w)+'-'+Math.max(v,w);if(!E.has(key))E.set(key,[]);E.get(key).push(fi);}));
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const size=opt.size||110,pad=10,s=size/Math.max(maxX-minX,maxY-minY);
+  const W=Math.round((maxX-minX)*s+2*pad),H=Math.round((maxY-minY)*s+2*pad);
+  const SX=p=>pad+(p[0]-minX)*s,SY=p=>pad+(maxY-p[1])*s;
+  let inner='';
+  F.forEach((f,fi)=>{if(vis[fi])inner+=`<polygon points="${f.map(j=>SX(P[j])+','+SY(P[j])).join(' ')}" fill="#e9f1fa" stroke="none"/>`;});
+  // Modus für falsche Schrägbilder
+  let dashSet=null;
+  if(opt.mode==='wrongdash'){ // Kanten an der vordersten oberen rechten Ecke stricheln
+    let best=0,bv=-1e9;V.forEach((v,i)=>{const val=v[0]+v[1]-v[2];if(val>bv){bv=val;best=i;}});
+    dashSet=new Set([...E.keys()].filter(key=>key.split('-').map(Number).includes(best)));
+  }
+  E.forEach((fs,key)=>{const [i,j]=key.split('-').map(Number);
+    const hidden=fs.every(fi=>!vis[fi]);
+    let dash=hidden;
+    if(opt.mode==='solid')dash=false;
+    if(opt.mode==='wrongdash')dash=dashSet.has(key);
+    if(opt.mode==='nohidden'&&hidden)return;
+    inner+=`<line x1="${SX(P[i])}" y1="${SY(P[i])}" x2="${SX(P[j])}" y2="${SY(P[j])}" stroke="#1d2733" stroke-width="2" ${dash?'stroke-dasharray="6 5"':''} stroke-linecap="round"/>`;
+  });
+  return svgWrap(W,H,inner);
+}
+const BOX=(w,h,d)=>[[[0,0,0],[w,0,0],[w,h,0],[0,h,0],[0,0,d],[w,0,d],[w,h,d],[0,h,d]],[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]]];
+const PRISM=(w,h,d)=>[[[0,0,0],[w,0,0],[w/2,h,0],[0,0,d],[w,0,d],[w/2,h,d]],[[0,1,2],[3,4,5],[0,1,4,3],[0,2,5,3],[1,2,5,4]]];
+const PYR=(w,h)=>[[[0,0,0],[w,0,0],[w,0,w],[0,0,w],[w/2,h,w/2]],[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]];
+const TPYR=(w,h)=>[[[0,0,0],[w,0,0],[w*0.35,0,w*1.1],[w*0.45,h,w*0.4]],[[0,1,2],[0,1,3],[1,2,3],[2,0,3]]];
+const BODY={
+  'Würfel':o=>body3D(...BOX(4,4,4),o),
+  'Quader':o=>body3D(...BOX(6,3,4),o),
+  'Dreiecksprisma':o=>body3D(...PRISM(4,3.4,6),o),
+  'Pyramide':o=>body3D(...PYR(5,5),o),
+  'Dreieckspyramide':o=>body3D(...TPYR(5,4.5),o),
+  'Zylinder':()=>svgWrap(120,125,`<rect x="25" y="25" width="70" height="75" fill="#e9f1fa"/><ellipse cx="60" cy="25" rx="35" ry="11" fill="#dbe8f6" stroke="#1d2733" stroke-width="2"/><path d="M25 100A35 11 0 0 0 95 100" fill="#e9f1fa" stroke="#1d2733" stroke-width="2"/><path d="M25 100A35 11 0 0 1 95 100" fill="none" stroke="#1d2733" stroke-width="2" stroke-dasharray="6 5"/><line x1="25" y1="25" x2="25" y2="100" stroke="#1d2733" stroke-width="2"/><line x1="95" y1="25" x2="95" y2="100" stroke="#1d2733" stroke-width="2"/>`),
+  'Kegel':()=>svgWrap(120,125,`<path d="M60 12L25 100A35 11 0 0 0 95 100Z" fill="#e9f1fa" stroke="#1d2733" stroke-width="2"/><path d="M25 100A35 11 0 0 1 95 100" fill="none" stroke="#1d2733" stroke-width="2" stroke-dasharray="6 5"/>`),
+  'Kugel':()=>svgWrap(120,120,`<circle cx="60" cy="60" r="44" fill="#e9f1fa" stroke="#1d2733" stroke-width="2"/><path d="M16 60A44 12 0 0 0 104 60" fill="none" stroke="#1d2733" stroke-width="2"/><path d="M16 60A44 12 0 0 1 104 60" fill="none" stroke="#1d2733" stroke-width="2" stroke-dasharray="6 5"/>`),
+};
+const FLAT={
+  'Quadrat':()=>svgWrap(120,120,`<rect x="22" y="22" width="76" height="76" fill="#f1f1f1" stroke="#1d2733" stroke-width="2"/>`),
+  'Rechteck':()=>svgWrap(140,100,`<rect x="12" y="22" width="116" height="56" fill="#f1f1f1" stroke="#1d2733" stroke-width="2"/>`),
+  'Kreis':()=>svgWrap(120,120,`<circle cx="60" cy="60" r="44" fill="#f1f1f1" stroke="#1d2733" stroke-width="2"/>`),
+  'Dreieck':()=>svgWrap(120,110,`<polygon points="60,12 108,98 12,98" fill="#f1f1f1" stroke="#1d2733" stroke-width="2"/>`),
+  'Parallelogramm':()=>svgWrap(150,100,`<polygon points="12,82 102,82 138,18 48,18" fill="#f1f1f1" stroke="#1d2733" stroke-width="2"/>`),
+};
+const figBox=(svg,cap)=>`<div class="figbox">${svg}${cap?`<div class="cap">${cap}</div>`:''}</div>`;
+
+/* ---------- Netze ---------- */
+function cellsFig(cells,c=26,labels=null,opt={}){
+  const xs=cells.map(p=>p[0]),ys=cells.map(p=>p[1]);
+  const mx=Math.min(...xs),my=Math.min(...ys),W=(Math.max(...xs)-mx+1)*c+8,H=(Math.max(...ys)-my+1)*c+8;
+  let s='';
+  cells.forEach((p,i)=>{const x=4+(p[0]-mx)*c,y=4+(p[1]-my)*c;
+    s+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${opt.fill?opt.fill(i):'#f3f7fb'}" stroke="#1d2733" stroke-width="2"/>`;
+    if(labels&&labels[i]!=null)s+=txt(x+c/2,y+c/2+1,labels[i],'lbl');});
+  return svgWrap(W,H,s);
+}
+function netFig(kind){
+  const st='fill="#f3f7fb" stroke="#1d2733" stroke-width="2"';
+  if(kind==='Würfel'){return cellsFig(pick(CUBE_NETS),24);}
+  if(kind==='Quader'){ // a=Länge, b=Tiefe, c=Höhe
+    const a=60,b=30,h=40,x0=10,y0=40;let s='';const ws=[a,b,a,b];let x=x0;
+    ws.forEach(w=>{s+=`<rect x="${x}" y="${y0}" width="${w}" height="${h}" ${st}/>`;x+=w;});
+    s+=`<rect x="${x0}" y="${y0-b}" width="${a}" height="${b}" ${st}/><rect x="${x0}" y="${y0+h}" width="${a}" height="${b}" ${st}/>`;
+    return svgWrap(x+10,y0+h+b+10,s);}
+  if(kind==='Dreiecksprisma'){ // 3 Rechtecke, 2 Dreiecke
+    const w=36,L=70,x0=8,y0=36,th=w*0.866;let s='';
+    for(let i=0;i<3;i++)s+=`<rect x="${x0+i*w}" y="${y0}" width="${w}" height="${L}" ${st}/>`;
+    s+=`<polygon points="${x0+w},${y0} ${x0+2*w},${y0} ${x0+1.5*w},${y0-th}" ${st}/>`;
+    s+=`<polygon points="${x0+w},${y0+L} ${x0+2*w},${y0+L} ${x0+1.5*w},${y0+L+th}" ${st}/>`;
+    return svgWrap(x0*2+3*w,y0+L+th+8,s);}
+  if(kind==='Pyramide'){const a=44,t=40,cx=70,cy=70,h=a/2;let s=`<rect x="${cx-h}" y="${cy-h}" width="${a}" height="${a}" ${st}/>`;
+    s+=`<polygon points="${cx-h},${cy-h} ${cx+h},${cy-h} ${cx},${cy-h-t}" ${st}/><polygon points="${cx-h},${cy+h} ${cx+h},${cy+h} ${cx},${cy+h+t}" ${st}/>`;
+    s+=`<polygon points="${cx-h},${cy-h} ${cx-h},${cy+h} ${cx-h-t},${cy}" ${st}/><polygon points="${cx+h},${cy-h} ${cx+h},${cy+h} ${cx+h+t},${cy}" ${st}/>`;
+    return svgWrap(140,140,s);}
+  if(kind==='Zylinder'){const r=18,w=2*Math.PI*r*0.95,h=50,x0=8,y0=2*r+6;
+    let s=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" ${st}/><circle cx="${x0+w/2}" cy="${y0-r}" r="${r}" ${st}/><circle cx="${x0+w/2}" cy="${y0+h+r}" r="${r}" ${st}/>`;
+    return svgWrap(w+16,y0+h+2*r+6,s);}
+  if(kind==='Kegel'){const R=70,cx=80,cy=12,ang=1.6;const a1=Math.PI/2-ang/2,a2=Math.PI/2+ang/2;
+    const p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],p2=[cx+R*Math.cos(a2),cy+R*Math.sin(a2)];
+    const r=R*ang/(2*Math.PI);
+    let s=`<path d="M${cx} ${cy}L${p1[0]} ${p1[1]}A${R} ${R} 0 0 1 ${p2[0]} ${p2[1]}Z" ${st}/><circle cx="${cx}" cy="${cy+R+r}" r="${r}" ${st}/>`;
+    return svgWrap(160,cy+R+2*r+8,s);}
+}
+/* Würfelnetze */
+function keyc(x,y){return x+','+y;}
+function normCells(cells){const mx=Math.min(...cells.map(c=>c[0])),my=Math.min(...cells.map(c=>c[1]));return cells.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);}
+function roll(s,dir){const n={...s};
+  if(dir==='E'){n.B=s.E;n.E=s.T;n.T=s.W;n.W=s.B;}
+  if(dir==='W'){n.B=s.W;n.W=s.T;n.T=s.E;n.E=s.B;}
+  if(dir==='S'){n.B=s.S;n.S=s.T;n.T=s.N;n.N=s.B;}
+  if(dir==='N'){n.B=s.N;n.N=s.T;n.T=s.S;n.S=s.B;}
+  return n;}
+function foldCube(cells){
+  const m=new Map(cells.map((c,i)=>[keyc(...c),i]));
+  for(const [x,y] of cells)if(m.has(keyc(x+1,y))&&m.has(keyc(x,y+1))&&m.has(keyc(x+1,y+1)))return null;
+  const face=cells.map(()=>null);face[0]='B';const q=[[0,{B:'B',T:'T',N:'N',S:'S',E:'E',W:'W'}]];
+  while(q.length){const [i,st]=q.shift();const [x,y]=cells[i];
+    for(const [dx,dy,d] of [[1,0,'E'],[-1,0,'W'],[0,1,'S'],[0,-1,'N']]){const j=m.get(keyc(x+dx,y+dy));if(j===undefined||face[j]!==null)continue;const ns=roll(st,d);face[j]=ns.B;q.push([j,ns]);}}
+  return new Set(face).size===6?face:null;
+}
+const OPP={B:'T',T:'B',N:'S',S:'N',E:'W',W:'E'};
+function allHexominoes(){
+  let set=new Map([[ '0,0',[[0,0]] ]]);
+  for(let n=1;n<6;n++){const nx=new Map();
+    for(const cells of set.values()){const has=new Set(cells.map(c=>keyc(...c)));
+      for(const [x,y] of cells)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=keyc(x+dx,y+dy);if(has.has(k))continue;
+        const nc=normCells([...cells,[x+dx,y+dy]]);nx.set(nc.map(c=>keyc(...c)).join(';'),nc);}}
+    set=nx;}
+  return [...set.values()];
+}
+const HEXO=allHexominoes().filter(c=>Math.max(...c.map(p=>p[0]))<=4&&Math.max(...c.map(p=>p[1]))<=4);
+const CUBE_NETS=HEXO.filter(c=>foldCube(c));
+const NON_NETS=HEXO.filter(c=>!foldCube(c)&&Math.max(...c.map(p=>p[0]))<=3&&Math.max(...c.map(p=>p[1]))<=3);
+
+/* ---------- Aufgabengeneratoren ----------
+ Jede Funktion G.xx(L, variante) liefert eine Aufgabe:
+ {text, fig, input, hint, steps[], answer, solFig?, diag?(ans)}
+*/
+const G={};
+function mkChoice(correct,wrong,col=true){
+  const opts=shuffle([correct,...wrong]);
+  return {type:'choice',options:opts,correct:opts.indexOf(correct),col};
+}
+function mkTF(stmts){ // [[text,bool]]
+  return {type:'matrix',cols:['stimmt','stimmt nicht'],rows:stmts.map(s=>({label:s[0]})),correct:stmts.map(s=>s[1]?0:1),wide:true};
+}
+const tfAnswer=stmts=>'<ul>'+stmts.map(s=>`<li>${s[0]} → <b>${s[1]?'stimmt':'stimmt nicht'}</b>${s[2]?' – '+s[2]:''}</li>`).join('')+'</ul>';
+
+/* ===== A1 Strecke, Strahl, Gerade ===== */
+const SSG=['Strecke','Strahl','Gerade'];
+const ART={Strecke:'eine',Strahl:'ein',Gerade:'eine'};
+const SSG_WHY={Strecke:'Die Linie endet an beiden Punkten. Sie hat einen Anfangspunkt und einen Endpunkt.',
+  Strahl:'Die Linie beginnt an einem Punkt und geht auf der anderen Seite bis zum Rand weiter. Sie hat einen Anfangspunkt, aber keinen Endpunkt.',
+  Gerade:'Die Linie geht auf beiden Seiten bis zum Rand weiter. Sie hat keinen Anfangspunkt und keinen Endpunkt.'};
+function ssgFig(type,n1='A',n2='B'){
+  const W=230,H=130,m=6;
+  let ang=rnd(-35,35)*Math.PI/180;if(Math.random()<.5)ang+=Math.PI;
+  const dx=Math.cos(ang),dy=Math.sin(ang);
+  const cx=W/2+rnd(-12,12),cy=H/2+rnd(-8,8),half=rnd(38,52);
+  const A=[cx-dx*half,cy-dy*half],B=[cx+dx*half,cy+dy*half];
+  let seg;
+  if(type==='Strecke')seg=[...A,...B];
+  else if(type==='Strahl')seg=clip(A[0],A[1],dx,dy,m,m,W-m,H-m,0);
+  else seg=clip(A[0],A[1],dx,dy,m,m,W-m,H-m);
+  const nx=dy,ny=-dx,o=15;
+  let s=`<rect x="1" y="1" width="${W-2}" height="${H-2}" fill="#fff" stroke="#c9d6e3" stroke-dasharray="3 4"/>`;
+  s+=`<line x1="${seg[0]}" y1="${seg[1]}" x2="${seg[2]}" y2="${seg[3]}" class="ln"/>`;
+  s+=dot(A[0],A[1])+dot(B[0],B[1]);
+  const sg=ny>0?-1:1;
+  s+=txt(A[0]+nx*o*sg,A[1]+ny*o*sg,n1)+txt(B[0]+nx*o*sg,B[1]+ny*o*sg,n2);
+  return svgWrap(W,H,s);
+}
+const SSG_HINT='Schau dir beide Enden der Linie an: Endet die Linie an einem Punkt, oder geht sie bis zum Rand weiter? Was bis zum Rand geht, geht in Gedanken unendlich weiter.';
+const SSG_STEPS=['Schau auf das eine Ende und dann auf das andere Ende.','Endet die Linie an beiden Punkten, ist es eine Strecke. Endet sie nur an einem Punkt, ist es ein Strahl. Hat sie gar kein Ende, ist es eine Gerade.'];
+const SSG_POOL3=[['Eine Strecke hat einen Anfangspunkt und einen Endpunkt.',true],['Einen Strahl kann man messen.',false,'er hat keinen Endpunkt'],['Eine Gerade hat einen Anfangspunkt.',false,'sie hat weder Anfangs- noch Endpunkt'],['Eine Gerade hat keinen Anfangspunkt und keinen Endpunkt.',true],['Eine Strecke kann man mit dem Geodreieck messen.',true],['Ein Strahl hat zwei Endpunkte.',false,'er hat nur einen Anfangspunkt'],['Ein Strahl hat einen Anfangspunkt.',true],['Eine Strecke ist unendlich lang.',false,'sie endet an zwei Punkten'],['Eine Gerade kann man nicht messen.',true]];
+const SSG_POOL4=[['Eine Strecke ist ein Teil einer Geraden.',true],['Ein Strahl ist ein Teil einer Geraden.',true],['Durch zwei Punkte gibt es genau eine Gerade.',true],['Durch einen Punkt kann man nur eine einzige Gerade zeichnen.',false,'durch einen Punkt gehen unendlich viele Geraden'],['Zwischen zwei Punkten gibt es viele verschiedene gerade Strecken.',false,'es gibt genau eine Strecke zwischen zwei Punkten'],['Zwei Geraden, die nicht parallel sind, schneiden sich in genau einem Punkt.',true],['Eine Gerade ist länger als jede Strecke.',true,'die Gerade ist unendlich lang']];
+function explainSSG(){
+  if(Math.random()<.6)return {
+    text:'Was ist der Unterschied zwischen einer <b>Strecke</b> und einem <b>Strahl</b>? Wähle die richtige Erklärung.',
+    input:mkChoice('Eine Strecke hat einen Anfangspunkt und einen Endpunkt, man kann sie messen. Ein Strahl hat nur einen Anfangspunkt und geht unendlich weiter, man kann ihn nicht messen.',
+      ['Ein Strahl wird immer länger gezeichnet als eine Strecke, sonst sind sie gleich.','Eine Strecke hat keinen Endpunkt, ein Strahl hat zwei Endpunkte.','Eine Strecke ist gerade, ein Strahl ist ein bisschen gebogen.']),
+    hint:'Denke an die Enden: Wie viele Endpunkte hat eine Strecke, wie viele ein Strahl?',
+    steps:['Eine Strecke beginnt an einem Punkt und endet an einem Punkt.','Ein Strahl beginnt an einem Punkt, hat aber kein Ende.','Darum kann man nur die Strecke messen.'],
+    answer:'Eine Strecke hat einen Anfangs- und einen Endpunkt (messbar). Ein Strahl hat nur einen Anfangspunkt (nicht messbar).'};
+  return {
+    text:'Was ist der Unterschied zwischen einem <b>Strahl</b> und einer <b>Geraden</b>? Wähle die richtige Erklärung.',
+    input:mkChoice('Ein Strahl hat einen Anfangspunkt. Eine Gerade hat keinen Anfangspunkt und keinen Endpunkt.',
+      ['Eine Gerade hat einen Anfangspunkt, ein Strahl nicht.','Ein Strahl kann man messen, eine Gerade nicht.','Es gibt keinen Unterschied.']),
+    hint:'Wie viele Enden hat ein Strahl, wie viele eine Gerade?',
+    steps:['Ein Strahl beginnt an einem Punkt und geht in eine Richtung unendlich weiter.','Eine Gerade geht in beide Richtungen unendlich weiter.'],
+    answer:'Ein Strahl hat einen Anfangspunkt, eine Gerade hat weder Anfangs- noch Endpunkt.'};
+}
+G.a1=(L,v)=>{
+  if(v==='explain')return explainSSG();
+  if(L===1){const t=pick(SSG);return {text:'Was ist das? Wähle aus.',fig:ssgFig(t),
+    input:{type:'choice',options:SSG,correct:SSG.indexOf(t)},hint:SSG_HINT,steps:[...SSG_STEPS,SSG_WHY[t]],answer:`Das ist ${ART[t]} <b>${t}</b>. ${SSG_WHY[t]}`};}
+  if(L===2){let ts=shuffle(SSG);if(Math.random()<.35)ts[2]=pick(SSG);
+    const rows=ts.map((t,i)=>({label:'abc'[i]+')',fig:ssgFig(t,LET[2*i],LET[2*i+1])}));
+    return {text:'Ist es eine Strecke, ein Strahl oder eine Gerade? Wähle bei jeder Abbildung aus.',
+      input:{type:'matrix',cols:SSG,rows,correct:ts.map(t=>SSG.indexOf(t))},hint:SSG_HINT,steps:[...SSG_STEPS,...ts.map((t,i)=>`${'abc'[i]}) ${SSG_WHY[t]}`)],
+      answer:ts.map((t,i)=>`${'abc'[i]}) ${t}`).join(', ')};}
+  if(L===3){if(Math.random()<.4)return explainSSG();
+    const st=shuffle(SSG_POOL3).slice(0,4);
+    return {text:'Stimmt das? Entscheide bei jeder Aussage.',input:mkTF(st),hint:'Strecke: zwei Enden. Strahl: ein Anfang, kein Ende. Gerade: kein Anfang, kein Ende. Messen kann man nur, was zwei Enden hat.',
+      steps:['Überlege bei jeder Aussage: Wie viele Enden hat die Linie?','Nur eine Strecke hat zwei Enden. Nur sie kann man messen.'],answer:tfAnswer(st)};}
+  // L4
+  if(Math.random()<.5){
+    const n=pick([3,4,5]);const W=220,H=170,cx=110,cy=85,R=62;const start=Math.random()*6.28;
+    let s='';const pts=[];
+    for(let i=0;i<n;i++){const a=start+i*2*Math.PI/n+(Math.random()-.5)*0.5;pts.push([cx+R*Math.cos(a),cy+R*Math.sin(a)]);}
+    pts.forEach((p,i)=>{s+=dot(p[0],p[1])+txt(p[0]+(p[0]-cx)*0.22,p[1]+(p[1]-cy)*0.22,LET[i]);});
+    const ans=n*(n-1)/2;
+    const pairs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push(LET[i]+LET[j]);
+    return {text:`Zeichne in Gedanken (oder auf einem Zettel) alle Geraden, die durch <b>zwei</b> der ${n} Punkte gehen. Keine drei Punkte liegen auf einer Linie. Wie viele Geraden sind es?`,
+      fig:svgWrap(W,H,s),input:{type:'nums',fields:[{label:'Anzahl Geraden:',value:ans}]},
+      hint:'Durch zwei Punkte geht genau eine Gerade. Zähle die Paare von Punkten – aber jedes Paar nur einmal!',
+      steps:['Beginne bei A: Verbinde A mit allen anderen Punkten.',`Dann B mit allen Punkten außer A (die Gerade AB hast du schon).`,`Alle Paare: ${pairs.join(', ')}.`],
+      answer:`Es sind <b>${ans}</b> Geraden: ${pairs.join(', ')}.`};
+  }
+  const st=shuffle(SSG_POOL4).slice(0,4);
+  return {text:'Stimmt das? Entscheide bei jeder Aussage.',input:mkTF(st),hint:'Eine Gerade ist unendlich lang. Strecken und Strahlen kann man auf eine Gerade legen.',
+    steps:['Stell dir bei jeder Aussage eine Zeichnung vor.','Prüfe: Was ist unendlich lang, was hat Enden?'],answer:tfAnswer(st)};
+};
+
+/* ===== A2 Längen und Abstände ===== */
+const CM_NOTE='';
+function cmDiag(correct){return ans=>{const v=parseNum(ans[0]);if(near(v,correct*2))return 'Miss noch einmal genau mit dem Geodreieck (in cm).';if(near(v,correct/2))return 'Miss noch einmal genau mit dem Geodreieck (in cm).';return null;};}
+function hvSegment(g,minLen,maxLen,any){
+  for(let t=0;t<200;t++){const hor=Math.random()<.5;let n=rnd(minLen,maxLen);if(!any&&n%2)n++;
+    const A=[rnd(1,g.cols-1),rnd(1,g.rows-1)];const B=hor?[A[0]+n*(Math.random()<.5?1:-1),A[1]]:[A[0],A[1]+n*(Math.random()<.5?1:-1)];
+    if(B[0]>=1&&B[0]<=g.cols-1&&B[1]>=1&&B[1]<=g.rows-1)return {A,B,n,hor};}
+}
+G.a2=(L,v)=>{const t=a2impl(L,v);t.board={grid:A2LAST.g,base:A2LAST.inner};return t;};
+let A2LAST={};
+function a2impl(L,v){
+  const g=Grid(16,9,22);const F=inner=>{A2LAST={g,inner};return g.svg(inner);};
+  if((L===1&&v!=='abst'&&(v==='len'||Math.random()<.5))||(L===2&&v!=='abst'&&(v==='len'||Math.random()<.5))){
+    const {A,B,n,hor}=hvSegment(g,L===1?2:3,L===1?10:13,L!==1);
+    const cm=n/2;
+    return {text:`Wie lang ist die Strecke <span class="ol">AB</span>? ${CM_NOTE}`,
+      fig:F(g.seg(A,B)+g.pt(A,'A',hor?'n':'w')+g.pt(B,'B',hor?'n':'w')),
+      input:{type:'nums',fields:[{label:'<span class="ol">AB</span> =',unit:'cm',value:cm}]},
+      hint:'Blende das Geodreieck (📐) ein. Lege die Kante genau an die Strecke, mit der 0 an A. Lies bei B die Länge ab.',
+      steps:['Blende das Geodreieck ein und drehe es so, dass die Kante genau auf der Strecke liegt.','Verschiebe es, bis die 0 genau bei A liegt.',`Lies bei B ab: ${fmt(cm)} cm.`],
+      answer:`<span class="ol">AB</span> = <b>${fmt(cm)} cm</b>.`,diag:cmDiag(cm)};
+  }
+  if(L===1||L===2){ // Abstand Punkt-Gerade
+    const hor=Math.random()<.5;let s='',k,P,gp;
+    if(hor){const gy=rnd(2,7);k=rnd(2,Math.max(gy,9-gy)-0);const up=gy-k>=0&&(Math.random()<.5||gy+k>9);P=[rnd(3,13),up?gy-k:gy+k];if(P[1]<0||P[1]>9){return G.a2(2,'abst');}
+      s+=g.line([0,gy],[1,0])+txt(g.X(15.5),g.Y(gy)-11,'g');gp=[P[0],gy];}
+    else{const gx=rnd(3,13);k=rnd(2,7);const left=gx-k>=0&&(Math.random()<.5||gx+k>16);P=[left?gx-k:gx+k,rnd(2,7)];if(P[0]<0||P[0]>16)return G.a2(2,'abst');
+      s+=g.line([gx,0],[0,1])+txt(g.X(gx)+11,g.Y(.5),'g');gp=[gx,P[1]];}
+    s+=g.pt(P,'P','ne');const cm=k/2;
+    return {text:`Wie groß ist der Abstand des Punktes P zur Geraden g? ${CM_NOTE}`,fig:F(s),
+      input:{type:'nums',fields:[{label:'Abstand:',unit:'cm',value:cm}]},
+      hint:'Der Abstand ist der kürzeste Weg von P zu g. Er steht senkrecht auf g. Lege die gestrichelte Mittellinie des Geodreiecks (📐) genau auf g und verschiebe es, bis die Kante durch P geht. Lies dann ab.',
+      steps:['Blende das Geodreieck ein. Lege die gestrichelte Mittellinie genau auf g. Die 0 liegt dann auf g.','Verschiebe das Geodreieck entlang von g, bis die Kante durch P geht.',`Lies an der Kante bei P ab: ${fmt(cm)} cm.`],
+      answer:`Der Abstand ist <b>${fmt(cm)} cm</b>.`,solFig:g.svg(s+g.seg(P,gp,'lng','stroke-dasharray="5 4"')),diag:cmDiag(cm)};
+  }
+  if((L===3||L===4)&&(v==='schraeg'||Math.random()<.3)){
+    for(let t=0;t<300;t++){const d=pick([[1,1],[1,-1],[2,1],[1,-2],[2,-1],[1,2]]);const A=[rnd(3,13),rnd(3,6)];const r=clip(A[0],A[1],d[0],d[1],0,0,16,9);if(!r||Math.hypot(r[2]-r[0],r[3]-r[1])<8)continue;
+      const P=[rnd(1,15),rnd(1,8)];const dist=Math.abs((P[0]-A[0])*d[1]-(P[1]-A[1])*d[0])/Math.hypot(...d);if(dist<2.5||dist>6.5)continue;
+      const cm=Math.round(dist/2*10)/10;const dl=Math.hypot(...d);const tt=((P[0]-A[0])*d[0]+(P[1]-A[1])*d[1])/dl/dl;const Fp=[A[0]+tt*d[0],A[1]+tt*d[1]];if(!inB(Fp,16,9))continue;
+      const lab=[r[2]-(d[0]/dl)*0.8-0.5,r[3]-(d[1]/dl)*0.8-0.5];
+      const s=g.line(A,d)+txt(g.X(Math.min(15.5,Math.max(.5,lab[0]))),g.Y(Math.min(8.5,Math.max(.5,lab[1]))),'g')+g.pt(P,'P','ne');
+      return {text:'Miss den Abstand des Punktes P zur Geraden g mit dem Geodreieck (📐). Runde auf Millimeter (eine Stelle nach dem Komma).',fig:F(s),
+        input:{type:'nums',fields:[{label:'Abstand:',unit:'cm',value:cm,tol:0.1}]},
+        hint:'Lege die Mittellinie des Geodreiecks genau auf g. Verschiebe es, bis die Kante durch P geht. Lies an der Kante ab, wie weit P von der 0 entfernt ist.',
+        steps:['Blende das Geodreieck ein und drehe es so, dass die gestrichelte Mittellinie genau auf g liegt.','Verschiebe es entlang von g, bis die Kante durch P geht.',`Lies an der Kante ab: etwa ${fmt(cm)} cm.`],
+        answer:`Der Abstand ist etwa <b>${fmt(cm)} cm</b> (±1 mm ist in Ordnung).`,solFig:g.svg(s+g.seg(P,Fp,'lng'))};}
+  }
+  if(L===3){
+    if(Math.random()<.5){ // Weg A->B->C
+      for(let t=0;t<300;t++){const A=[rnd(1,15),rnd(1,8)];const n1=rnd(2,8),n2=rnd(2,7);const h1=Math.random()<.5;
+        const B=h1?[A[0]+(Math.random()<.5?n1:-n1),A[1]]:[A[0],A[1]+(Math.random()<.5?n1:-n1)];
+        const C=h1?[B[0],B[1]+(Math.random()<.5?n2:-n2)]:[B[0]+(Math.random()<.5?n2:-n2),B[1]];
+        if([B,C].some(p=>p[0]<1||p[0]>15||p[1]<1||p[1]>8))continue;
+        const tot=(n1+n2)/2;
+        return {text:`Wie lang ist der Weg von A über B nach C? ${CM_NOTE}`,
+          fig:F(g.seg(A,B)+g.seg(B,C)+g.pt(A,'A','sw')+g.pt(B,'B','ne')+g.pt(C,'C','sw')),
+          input:{type:'nums',fields:[{label:'Weg:',unit:'cm',value:tot}]},
+          hint:'Miss zuerst die Strecke AB, dann die Strecke BC. Addiere beide Längen.',
+          steps:[`<span class="ol">AB</span> messen: ${fmt(n1/2)} cm.`,`<span class="ol">BC</span> messen: ${fmt(n2/2)} cm.`,`Weg: ${fmt(n1/2)} cm + ${fmt(n2/2)} cm = ${fmt(tot)} cm.`],
+          answer:`Der Weg ist <b>${fmt(tot)} cm</b> lang.`,diag:cmDiag(tot)};}
+    }
+    const y1=rnd(1,3),k=rnd(3,7),y2=y1+k;const a=rnd(2,6),b=a+rnd(3,6);
+    let s=g.line([0,y1],[1,0])+g.line([0,y2],[1,0])+txt(g.X(15.5),g.Y(y1)-11,'h')+txt(g.X(15.5),g.Y(y2)-11,'k');
+    const cm=k/2;
+    return {text:`Die Geraden h und k sind parallel. Wie groß ist ihr Abstand? ${CM_NOTE}`,fig:F(s),
+      input:{type:'nums',fields:[{label:'Abstand:',unit:'cm',value:cm}]},
+      hint:'Der Abstand zweier paralleler Geraden ist überall gleich. Miss ihn senkrecht: Lege die gestrichelte Mittellinie des Geodreiecks (📐) auf h, dann steht die Kante senkrecht auf h und k.',
+      steps:['Blende das Geodreieck ein. Lege die gestrichelte Mittellinie genau auf h, so dass die 0 auf h liegt.','Die Kante steht jetzt senkrecht zu h und reicht bis k.',`Lies an der Kante ab, wo k ist: ${fmt(cm)} cm.`],answer:`Der Abstand ist <b>${fmt(cm)} cm</b>.`,diag:cmDiag(cm)};
+  }
+  // L4
+  if(Math.random()<.5){ // Welche Verbindung ist der Abstand?
+    const gy=rnd(6,8),k=rnd(3,5),px=rnd(6,10),P=[px,gy-k];
+    const offs=shuffle([0,rnd(2,4),-rnd(2,4)]);const names=['a','b','c'];
+    let s=g.line([0,gy],[1,0])+txt(g.X(15.5),g.Y(gy)-11,'g');
+    offs.forEach((o,i)=>{const Q=[px+o,gy];s+=g.seg(P,Q,'ln','stroke-dasharray="6 4" stroke="#1565c0"');s+=txt((g.X(P[0])+g.X(Q[0]))/2+(o>=0?10:-10),(g.Y(P[1])+g.Y(Q[1]))/2+10,names[i],'lbl');});
+    s+=g.pt(P,'P','n');const ci=offs.indexOf(0);
+    return {text:'Welche gestrichelte Strecke zeigt den <b>Abstand</b> des Punktes P zur Geraden g?',fig:F(s),
+      input:{type:'choice',options:names.map(n=>'Strecke '+n),correct:ci,col:false},
+      hint:'Der Abstand ist der kürzeste Weg. Er bildet mit g einen rechten Winkel.',
+      steps:['Suche die Strecke, die senkrecht auf g steht.','Die schrägen Strecken sind länger als der senkrechte Weg.'],
+      answer:`Strecke <b>${names[ci]}</b>: Sie steht senkrecht auf g und ist am kürzesten (${fmt(k/2)} cm).`};
+  }
+  for(let t=0;t<200;t++){const y0=rnd(7,8),h=rnd(2,5),w=rnd(4,10),x0=rnd(1,15-w);
+    const A=[x0,y0],B=[x0,y0-h],C=[x0+w,y0-h],D=[x0+w,y0];
+    const diff=h; // 2h Kästchen = h cm
+    return {text:`Lisa geht von A über B und C nach D. Wie viel <b>länger</b> ist ihr Weg als die direkte Strecke <span class="ol">AD</span>? ${CM_NOTE}`,
+      fig:F(g.seg(A,B)+g.seg(B,C)+g.seg(C,D)+g.seg(A,D,'ln','stroke-dasharray="5 5" stroke="#888"')+g.pt(A,'A','sw')+g.pt(B,'B','nw')+g.pt(C,'C','ne')+g.pt(D,'D','se')),
+      input:{type:'nums',fields:[{label:'Der Weg ist länger um',unit:'cm',value:diff}]},
+      hint:'Berechne zuerst die Länge des Weges A–B–C–D und dann die Länge von AD. Subtrahiere.',
+      steps:[`Weg (A–B–C–D) messen: ${fmt((2*h+w)/2)} cm.`,`<span class="ol">AD</span> messen: ${fmt(w/2)} cm.`,`Unterschied: ${fmt((2*h+w)/2)} cm − ${fmt(w/2)} cm = ${fmt(diff)} cm.`],
+      answer:`Der Weg ist <b>${fmt(diff)} cm</b> länger.`,diag:cmDiag(diff)};}
+};
+
+/* ===== A3 parallel / senkrecht erkennen ===== */
+const relOf=(d,e)=>d[0]*e[1]-d[1]*e[0]===0?'∥':(d[0]*e[0]+d[1]*e[1]===0?'⊥':'–');
+function genLines(dirs,k,need){ // need: ['∥','⊥'] mindestens vorhanden
+  const names=['g','h','k','l','m'];
+  for(let tries=0;tries<500;tries++){
+    const ds=[];
+    if(need.includes('∥')){const d=pick(dirs);ds.push(d,d);}
+    if(need.includes('⊥')){const base=ds[0]||pick(dirs);const pp=dirs.filter(e=>relOf(base,e)==='⊥');if(!pp.length)continue;if(!ds.length)ds.push(base);ds.push(pick(pp));}
+    while(ds.length<k)ds.push(pick(dirs));
+    const sh=shuffle(ds);const lines=[];let ok=true;
+    for(let i=0;i<k;i++){const p=[rnd(3,13),rnd(2,8)];const d=sh[i];
+      const r=clip(p[0],p[1],d[0],d[1],0,0,16,10);if(!r||Math.hypot(r[2]-r[0],r[3]-r[1])<6){ok=false;break;}
+      for(const o of lines){if(relOf(o.d,d)==='∥'){const cr=(p[0]-o.p[0])*d[1]-(p[1]-o.p[1])*d[0];if(Math.abs(cr)<2*Math.max(Math.abs(d[0]),Math.abs(d[1]))){ok=false;break;}}}
+      if(!ok)break;
+      // Beschriftung am Ende
+      const len=Math.hypot(d[0],d[1]),ux=d[0]/len,uy=d[1]/len;let e=[r[2]-ux*0.7,r[3]-uy*0.7];
+      const lab=[e[0]-uy*0.55,e[1]+ux*0.55];
+      if(lab[0]<0.4||lab[0]>15.6||lab[1]<0.4||lab[1]>9.6){ok=false;break;}
+      if(lines.some(o=>Math.hypot(o.lab[0]-lab[0],o.lab[1]-lab[1])<1.4)){ok=false;break;}
+      lines.push({p,d,name:names[i],lab});}
+    if(ok)return lines;
+  }
+  return null;
+}
+let A3LAST={};
+function linesFig(lines,g){let s='';lines.forEach(l=>{s+=g.line(l.p,l.d);s+=txt(g.X(l.lab[0]),g.Y(l.lab[1]),l.name,'lbl');});A3LAST={g,inner:s};return g.svg(s);}
+const D_HV=[[1,0],[0,1]],D_DIAG=[[1,0],[0,1],[1,1],[1,-1]],D_STEEP=[[1,0],[0,1],[1,1],[1,-1],[2,1],[1,-2],[1,2],[2,-1]];
+const PS_HINT='Prüfe mit dem Geodreieck (📐). Parallel: Lege die Kante auf die eine Gerade. Liegt die andere Gerade genau auf einer der gestrichelten Hilfslinien (oder läuft sie genau daneben her), sind beide parallel. Senkrecht: Lege die gestrichelte Mittellinie auf die eine Gerade. Liegt die andere Gerade genau auf der Kante, sind beide senkrecht.';
+G.a3=(L)=>{const t=a3impl(L);t.board={grid:A3LAST.g,base:A3LAST.inner};return t;};
+function a3impl(L){
+  const g=Grid(16,10,22);
+  if(L===1){const want=pick(['∥','⊥','–']);let lines;
+    do{lines=genLines(want==='–'?[[1,0],[0,1],[1,1]]:D_HV,2,want==='–'?[]:[want]);}while(!lines||relOf(lines[0].d,lines[1].d)!==want);
+    const opts=['parallel (g ∥ h)','senkrecht (g ⊥ h)','weder parallel noch senkrecht'];const ci=['∥','⊥','–'].indexOf(want);
+    return {text:'Wie liegen die Geraden g und h zueinander?',fig:linesFig(lines,g),input:{type:'choice',options:opts,correct:ci},hint:PS_HINT,
+      steps:['Blende das Geodreieck ein. Lege die Kante auf g: Liegt h auf einer Hilfslinie, sind g und h parallel. Lege die Mittellinie auf g: Liegt h auf der Kante, sind sie senkrecht.',want==='∥'?'Beide laufen in dieselbe Richtung und schneiden sich nie.':want==='⊥'?'Sie schneiden sich und bilden einen rechten Winkel.':'Sie schneiden sich, aber nicht im rechten Winkel.'],
+      answer:`<b>${opts[ci]}</b>`};}
+  const k=L===2?4:5;const dirs=L===2?D_DIAG:D_STEEP;
+  let lines;do{lines=genLines(dirs,k,['∥','⊥']);}while(!lines);
+  const pairs=[];for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)pairs.push([lines[i],lines[j],relOf(lines[i].d,lines[j].d)]);
+  const trueP=shuffle(pairs.filter(p=>p[2]!=='–'));const nT=L===2?3:4;
+  const st=[];
+  trueP.slice(0,2).forEach(p=>st.push([`${p[0].name} ${p[2]} ${p[1].name}`,true]));
+  const rest=shuffle(pairs.filter(p=>!st.some(s=>s[0]===`${p[0].name} ${p[2]} ${p[1].name}`)));
+  for(const p of rest){if(st.length>=nT)break;
+    if(p[2]==='–'){st.push([`${p[0].name} ${pick(['∥','⊥'])} ${p[1].name}`,false]);}
+    else if(Math.random()<.5){st.push([`${p[0].name} ${p[2]==='∥'?'⊥':'∥'} ${p[1].name}`,false]);}
+    else st.push([`${p[0].name} ${p[2]} ${p[1].name}`,true]);}
+  if(L===4){const lg=shuffle([['Wenn g ⊥ h und h ⊥ k, dann gilt g ∥ k.',true],['Wenn g ∥ h und h ⊥ k, dann gilt g ⊥ k.',true],['Wenn g ⊥ h und h ⊥ k, dann gilt g ⊥ k.',false],['Wenn g ∥ h und h ∥ k, dann gilt g ∥ k.',true]]);st.push(lg[0]);}
+  const stS=shuffle(st);
+  const all=pairs.filter(p=>p[2]!=='–').map(p=>`${p[0].name} ${p[2]} ${p[1].name}`).join(', ');
+  return {text:'Stimmt das? Entscheide bei jeder Aussage. <br><small>∥ bedeutet „ist parallel zu“, ⊥ bedeutet „ist senkrecht zu“.</small>',fig:linesFig(lines,g),input:mkTF(stS),hint:PS_HINT,
+    steps:['Blende das Geodreieck ein und prüfe jede Aussage einzeln.','Für „∥“: Kante auf die erste Gerade legen. Die zweite Gerade muss genau auf einer gestrichelten Hilfslinie liegen (bzw. dazu parallel sein).','Für „⊥“: Mittellinie auf die erste Gerade legen. Die zweite Gerade muss genau auf der Kante liegen.',`In der Abbildung gilt: ${all}.`],
+    answer:tfAnswer(stS)+`<p>In der Abbildung gilt: ${all}.</p>`};
+};
+
+/* ===== A4 Parallele / Senkrechte zeichnen (Antippen) ===== */
+const inB=(p,c,r)=>p[0]>=0&&p[0]<=c&&p[1]>=0&&p[1]<=r;
+function descDir(d){return stepWords(d[0],-d[1]);} // Gitter y nach unten → Worte
+G.a4=(L,v)=>{
+  const g=Grid(18,12,22),C=18,R=12;
+  const mode=v||(L===4?pick(['lot','par','perp']):pick(['par','perp']));
+  const dirs=L===1?D_HV:L===2?[[1,1],[1,-1]]:L===3?[[2,1],[1,2],[2,-1],[1,-2]]:[[1,1],[1,-1],[2,1],[1,-2]];
+  for(let t=0;t<500;t++){
+    const d=pick(dirs),A=[rnd(3,C-3),rnd(3,R-3)],perp=[-d[1],d[0]];
+    const r=clip(A[0],A[1],d[0],d[1],0,0,C,R);if(!r||Math.hypot(r[2]-r[0],r[3]-r[1])<8)continue;
+    const onG=p=>(p[0]-A[0])*d[1]-(p[1]-A[1])*d[0]===0;
+    let Q,F,solT;
+    if(mode==='lot'){const s2=rnd(-4,4);F=[A[0]+s2*d[0],A[1]+s2*d[1]];if(!inB(F,C,R)||F[0]<1||F[1]<1||F[0]>C-1||F[1]>R-1)continue;const m=pick([1,2,-1,-2]);Q=[F[0]+m*perp[0],F[1]+m*perp[1]];if(!inB(Q,C,R)||Q[0]<1||Q[1]<1||Q[0]>C-1||Q[1]>R-1||Math.hypot(Q[0]-F[0],Q[1]-F[1])<2)continue;solT=F;}
+    else{ // Q liegt genau 1 / 1,5 / 2 / 2,5 / 3 cm von g entfernt – passend zu den Hilfslinien des Geodreiecks
+      const dl0=Math.hypot(...d),nx=-d[1]/dl0,ny=d[0]/dl0,mcm=pick(mode==='par'?[1,1.5,2,2.5,3]:[1,1.5,2,2.5,3,3.5]),sg=pick([1,-1]),sp=rnd(-3,3);
+      Q=[A[0]+sp*d[0]+sg*nx*mcm*2,A[1]+sp*d[1]+sg*ny*mcm*2].map(v=>Math.round(v*1000)/1000);
+      if(Q[0]<1.5||Q[1]<1.5||Q[0]>C-1.5||Q[1]>R-1.5)continue;
+      const vv=mode==='par'?d:perp;solT=inB([Q[0]+vv[0],Q[1]+vv[1]],C,R)?[Q[0]+vv[0],Q[1]+vv[1]]:[Q[0]-vv[0],Q[1]-vv[1]];if(!inB(solT,C,R))continue;}
+    const dl=Math.hypot(...d);
+    const lab=[r[2]-(d[0]/dl)*0.8-0.5,r[3]-(d[1]/dl)*0.8-0.5];
+    const base=g.line(A,d)+txt(g.X(Math.min(C-.5,Math.max(.5,lab[0]))),g.Y(Math.min(R-.5,Math.max(.5,lab[1]))),'g')+g.pt(Q,'Q','ne');
+    const lineSVG=ln=>`<line x1="${g.X(ln[0][0])}" y1="${g.Y(ln[0][1])}" x2="${g.X(ln[1][0])}" y2="${g.Y(ln[1][1])}" stroke="#1565c0" stroke-width="2.6" stroke-linecap="round"/>`;
+    const solInner=mode==='lot'?base+g.seg(Q,F,'lng'):base+g.line(Q,mode==='par'?d:perp,'lng');
+    const TOLA=3,TOLD=0.35;
+    const check=lines=>{
+      const infos=lines.map(ln=>drawnLineInfo(ln,Q,d)).filter(x=>x);
+      if(!infos.length)return{ok:false,msg:'Zeichne eine Linie.'};
+      if(mode==='par'||mode==='perp'){const key=mode==='par'?'angPar':'angPerp';
+        if(infos.some(i=>i.distQ<TOLD&&i[key]<TOLA))return{ok:true};
+        const last=infos[infos.length-1];
+        if(last.distQ>=TOLD&&last[key]<TOLA)return{ok:false,msg:`Die Richtung stimmt, aber deine Linie geht nicht genau durch den Punkt Q.`};
+        if(last.distQ<TOLD)return{ok:false,msg:mode==='par'?(last.angPerp<TOLA?'Deine Linie ist senkrecht zu g, nicht parallel.':`Deine Linie geht durch Q, ist aber nicht parallel zu g (Abweichung etwa ${Math.round(last.angPar)}°).`):(last.angPar<TOLA?'Deine Linie ist parallel zu g, nicht senkrecht.':`Deine Linie geht durch Q, ist aber nicht senkrecht zu g (Abweichung etwa ${Math.round(last.angPerp)}°).`)};
+        return{ok:false,msg:'Deine Linie geht nicht durch Q und hat nicht die richtige Richtung.'};}
+      // Lot: Strecke von Q bis g, senkrecht
+      const good=infos.find(i=>{if(i.distQ>=TOLD||i.angPerp>=TOLA)return false;
+        const tQ=(Q[0]-i.a[0])*i.ux+(Q[1]-i.a[1])*i.uy,tF=(F[0]-i.a[0])*i.ux+(F[1]-i.a[1])*i.uy;
+        return tQ>-0.45&&tQ<i.len+0.45&&tF>-0.45&&tF<i.len+0.45;});
+      if(good)return{ok:true};
+      const last=infos[infos.length-1];
+      if(last.angPerp>=TOLA)return{ok:false,msg:`Deine Strecke steht nicht senkrecht auf g (Abweichung etwa ${Math.round(last.angPerp)}°). Der Abstand ist der kürzeste Weg im rechten Winkel.`};
+      if(last.distQ>=TOLD)return{ok:false,msg:'Deine Strecke ist senkrecht zu g, beginnt aber nicht bei Q.'};
+      return{ok:false,msg:'Deine Strecke muss von Q bis genau zur Geraden g reichen.'};};
+    const dw=descDir(d),pw=descDir(perp);
+    const howGeo={par:'Lege das Geodreieck so an, dass eine der gestrichelten Hilfslinien genau auf g liegt. Verschiebe es dann entlang dieser Hilfslinie, bis die Kante durch Q geht. Ziehe an der Kante entlang.',
+      perp:'Lege das Geodreieck so an, dass die Mittellinie genau auf g liegt und die Kante durch Q geht. Ziehe an der Kante entlang.',
+      lot:'Lege die Mittellinie des Geodreiecks auf g und verschiebe es, bis die Kante durch Q geht. Zeichne an der Kante von Q bis g.'}[mode];
+    const inp={type:'draw',grid:g,base,check,lineSVG,solInner,sol:[Q,solT]};
+    const solRest={solFig:g.svg(solInner)};
+    if(mode==='par')return {text:'Zeichne durch den Punkt Q eine <b>Parallele</b> zu g. <br><small>Nutze das Geodreieck (📐).</small>',input:inp,...solRest,
+      hint:`Die Hilfslinien auf dem Geodreieck sind parallel zur Kante. ${howGeo}`,
+      steps:['Blende das Geodreieck ein und drehe es, bis eine gestrichelte Hilfslinie genau auf g liegt.','Verschiebe es entlang von g (die Hilfslinie bleibt auf g), bis die Kante durch Q geht.','Ziehe an der Kante entlang durch Q. Diese Linie ist parallel zu g.'],answer:'Eine Gerade durch Q mit derselben Richtung wie g (siehe Zeichnung).'};
+    if(mode==='perp')return {text:'Zeichne durch den Punkt Q eine <b>Senkrechte</b> zu g. <br><small>Nutze das Geodreieck (📐).</small>',input:inp,...solRest,
+      hint:`Eine Senkrechte bildet mit g einen rechten Winkel. Die gestrichelte Mittellinie des Geodreiecks steht senkrecht auf der Kante. ${howGeo}`,
+      steps:['Blende das Geodreieck ein und drehe es, bis die gestrichelte Mittellinie genau auf g liegt.','Verschiebe es entlang von g (die Mittellinie bleibt auf g), bis die Kante durch Q geht.','Ziehe an der Kante entlang durch Q. Diese Linie ist senkrecht zu g.'],answer:'Eine Gerade durch Q, die mit g einen rechten Winkel bildet (siehe Zeichnung).'};
+    return {text:'Zeichne den <b>Abstand</b> des Punktes Q zur Geraden g ein: Zeichne die kürzeste Strecke von Q bis g.<br><small>Nutze das Geodreieck (📐).</small>',input:inp,...solRest,
+      hint:'Der kürzeste Weg von Q zu g steht senkrecht auf g. '+howGeo,
+      steps:['Blende das Geodreieck ein und drehe es, bis die gestrichelte Mittellinie genau auf g liegt.','Verschiebe es entlang von g, bis die Kante durch Q geht.','Zeichne an der Kante von Q bis zur Geraden g. Diese Strecke ist der Abstand.'],answer:'Die Strecke von Q bis g, die senkrecht auf g steht (siehe Zeichnung).'};
+  }
+};
+
+/* ===== B Koordinatensystem ===== */
+const KS_HINT='Lies zuerst die x-Koordinate ab (wie weit nach rechts), dann die y-Koordinate (wie weit nach oben). Man schreibt P(x|y).';
+function genPts(n,xm,ym,opt={}){
+  for(let t=0;t<500;t++){const pts=[];
+    for(let i=0;i<n;i++){let x=rnd(opt.min??1,xm-1),y=rnd(opt.min??1,ym-1);
+      if(opt.axis&&i===0){if(Math.random()<.5)x=0;else y=0;if(x===0&&y===0)y=rnd(1,ym);}
+      if(opt.swap&&i===1){x=pts[0].y;y=pts[0].x;}
+      pts.push({x,y});}
+    if(opt.swap&&(pts[0].x===pts[0].y||pts[0].x>ym||pts[0].y>xm||pts[0].x===0||pts[0].y===0))continue;
+    const ks=new Set(pts.map(p=>p.x+'|'+p.y));if(ks.size<n)continue;
+    if(!opt.axis&&!opt.swap&&pts.some(p=>p.x===p.y)&&Math.random()<.7)continue;
+    return pts.map((p,i)=>({...p,label:opt.labels?opt.labels[i]:LET[i]}));}
+}
+function coordDiag(pts){return ans=>{for(let i=0;i<pts.length;i++){const x=parseNum(ans[2*i]),y=parseNum(ans[2*i+1]);if(x===pts[i].y&&y===pts[i].x&&x!==y)return `Bei ${pts[i].label} hast du x und y vertauscht. Zuerst kommt x (nach rechts), dann y (nach oben).`;}return null;};}
+G.b1=(L)=>{
+  if(L===4){const k=KS(10,8);for(let t=0;t<300;t++){const P={x:rnd(1,9),y:rnd(1,7)};const dx=rnd(-4,4),dy=rnd(-4,4);if(!dx||!dy)continue;const Q={x:P.x+dx,y:P.y+dy,label:'Q'};if(Q.x<0||Q.x>10||Q.y<0||Q.y>8)continue;
+    return {text:`Der Punkt Q liegt <b>${stepWords(dx,0).replace('nach','Einheiten nach')}</b> und <b>${stepWords(0,dy).replace('nach','Einheiten nach')}</b> von P. Gib die Koordinaten von Q an.`,
+      fig:k.svg(k.pt(P.x,P.y,'P')),input:{type:'coords',points:[Q]},hint:'Lies zuerst die Koordinaten von P ab. Rechne dann: nach rechts → x wird größer, nach links → x wird kleiner, nach oben → y wird größer, nach unten → y wird kleiner.',
+      steps:[`P(${P.x}|${P.y}).`,`x: ${P.x} ${dx>0?'+':'−'} ${Math.abs(dx)} = ${Q.x}.`,`y: ${P.y} ${dy>0?'+':'−'} ${Math.abs(dy)} = ${Q.y}.`],answer:`<b>Q(${Q.x}|${Q.y})</b>`,solFig:k.svg(k.pt(P.x,P.y,'P')+k.pt(Q.x,Q.y,'Q','#1b7a2f'))};}}
+  const k=L===1?KS(6,6,36):KS(10,8);
+  const pts=L===1?genPts(1,6,6):L===2?genPts(2,10,8,{axis:Math.random()<.5}):genPts(3,10,8,{swap:true,labels:['A','B','C']});
+  if(L===3){pts[2]=genPts(1,10,8,{axis:true})[0];pts[2].label='C';}
+  return {text:`Lies die Koordinaten ${pts.length>1?'der Punkte':'des Punktes'} ab.`,fig:k.svg(pts.map(p=>k.pt(p.x,p.y,p.label)).join('')),
+    input:{type:'coords',points:pts},hint:KS_HINT,diag:coordDiag(pts),
+    steps:[...pts.map(p=>`${p.label}: ${p.x} nach rechts, ${p.y} nach oben → ${p.label}(${p.x}|${p.y}).`),...(pts.some(p=>p.x===0||p.y===0)?['Liegt ein Punkt auf der y-Achse, ist x = 0. Liegt er auf der x-Achse, ist y = 0.']:[])],
+    answer:pts.map(p=>`<b>${p.label}(${p.x}|${p.y})</b>`).join(', ')};
+};
+G.b2=(L)=>{
+  let k,pts,text,given='';
+  if(L===4){k=KS(10,8);for(let t=0;t<300;t++){const A={x:rnd(2,8),y:rnd(2,6)};const m=[];for(const lab of ['P','Q']){const dx=rnd(-4,4),dy=rnd(-4,4);const p={x:A.x+dx,y:A.y+dy,label:lab,dx,dy};if(p.x<0||p.x>10||p.y<0||p.y>8||(!dx&&!dy))break;m.push(p);}
+      if(m.length<2||(m[0].x===m[1].x&&m[0].y===m[1].y))continue;pts=m;given=k.pt(A.x,A.y,'A','#777');
+      text=`Gegeben ist der Punkt A. Tippe die Punkte an:<br>P liegt ${stepWords(m[0].dx,m[0].dy)} von A (in Einheiten).<br>Q liegt ${stepWords(m[1].dx,m[1].dy)} von A.`;
+      pts.A=A;break;}}
+  else{k=L===1?KS(6,6,36):KS(10,8);pts=L===1?genPts(1,6,6):L===2?genPts(2,10,8,{axis:true}):genPts(3,10,8,{swap:true});
+    if(L===3){pts[2]=genPts(1,10,8,{axis:true})[0];pts[2].label='C';}
+    text='Zeichne '+(pts.length>1?'die Punkte':'den Punkt')+' ein: '+pts.map(p=>`<b>${p.label}(${p.x}|${p.y})</b>`).join(', ')+'.<br>Tippe '+(pts.length>1?'die Punkte nacheinander':'den Punkt')+' im Koordinatensystem an.';}
+  const render=(taps,col='#1565c0')=>{if(col==='lng')col='#1b7a2f';return given+taps.map((t,i)=>k.pt(t[0],t[1],pts[i].label,col)).join('');};
+  const check=taps=>{const wrong=[];let swap=null;
+    taps.forEach((t,i)=>{if(t[0]!==pts[i].x||t[1]!==pts[i].y){wrong.push(pts[i].label);if(t[0]===pts[i].y&&t[1]===pts[i].x)swap=pts[i].label;}});
+    if(!wrong.length)return{ok:true};
+    return{ok:false,msg:`Nicht richtig: ${wrong.join(', ')}.`+(swap?` Bei ${swap} hast du x und y vertauscht. Zuerst nach rechts (x), dann nach oben (y).`:'')};};
+  const steps=L===4?[`A(${pts.A.x}|${pts.A.y}).`,...pts.map(p=>`${p.label}: x = ${pts.A.x} ${p.dx>=0?'+':'−'} ${Math.abs(p.dx)} = ${p.x}, y = ${pts.A.y} ${p.dy>=0?'+':'−'} ${Math.abs(p.dy)} = ${p.y} → ${p.label}(${p.x}|${p.y}).`)]:pts.map(p=>`${p.label}(${p.x}|${p.y}): Gehe vom Ursprung ${p.x} nach rechts und dann ${p.y} nach oben.`);
+  return {text,input:{type:'tap',n:pts.length,grid:k,render,check,sol:pts.map(p=>[p.x,p.y]),labels:pts.map(p=>p.label)},
+    hint:'Starte immer im Ursprung (0|0). Gehe zuerst nach rechts (x), dann nach oben (y).',steps,answer:pts.map(p=>`<b>${p.label}(${p.x}|${p.y})</b>`).join(', ')};
+};
+G.b3=(L)=>{
+  const k=KS(10,8);
+  for(let t=0;t<1000;t++){
+    let V,name;
+    const A=[rnd(0,6),rnd(0,5)];
+    if(L===1){const s=rnd(2,4);V=[A,[A[0]+s,A[1]],[A[0]+s,A[1]+s],[A[0],A[1]+s]];name='Quadrat';}
+    else if(L===2){const w=rnd(2,7),h=rnd(2,5);if(w===h)continue;V=[A,[A[0]+w,A[1]],[A[0]+w,A[1]+h],[A[0],A[1]+h]];name='Rechteck';}
+    else if(L===3){const w=rnd(3,6),s=pick([-2,-1,1,2,3]),h=rnd(2,5);V=[A,[A[0]+w,A[1]],[A[0]+w+s,A[1]+h],[A[0]+s,A[1]+h]];name='Parallelogramm';}
+    else{if(Math.random()<.5){const p=rnd(3,5),q=pick([1,2,-1]),r=pick([1,2,-1]),s2=rnd(2,4);if(p*r+q*s2===0)continue;V=[A,[A[0]+p,A[1]+q],[A[0]+p+r,A[1]+q+s2],[A[0]+r,A[1]+s2]];name='Parallelogramm';}
+      else{const a=pick([[2,1],[1,2],[3,1]]),m=pick([1,2]);V=[A,[A[0]+a[0],A[1]+a[1]],[A[0]+a[0]-a[1]*m,A[1]+a[1]+a[0]*m],[A[0]-a[1]*m,A[1]+a[0]*m]];name='Rechteck';}}
+    if(V.some(p=>p[0]<0||p[0]>10||p[1]<0||p[1]>8))continue;
+    const mi=L<=2&&Math.random()<.6?3:rnd(0,3);
+    const opp=(mi+2)%4,prv=(mi+3)%4,nxt=(mi+1)%4;
+    const lab='ABCD';const M={x:V[mi][0],y:V[mi][1],label:lab[mi]};
+    const given=[0,1,2,3].filter(i=>i!==mi);
+    // Seiten zeichnen, die nicht den fehlenden Punkt enthalten
+    let s='';for(let i=0;i<4;i++){const j=(i+1)%4;if(i!==mi&&j!==mi)s+=k.poly([V[i],V[j]]);}
+    given.forEach(i=>s+=k.pt(V[i][0],V[i][1],lab[i]));
+    const dx=V[nxt][0]-V[opp][0],dy=V[nxt][1]-V[opp][1];
+    const sol=s+k.poly([V[prv],V[mi],V[nxt]],false,'lng')+k.pt(M.x,M.y,M.label,'#1b7a2f');
+    return {text:`Ergänze den Punkt <b>${M.label}</b> so, dass <b>ABCD</b> ein <b>${name}</b> ist. Gib die Koordinaten von ${M.label} an.`,
+      fig:k.svg(s),input:{type:'coords',points:[M]},diag:coordDiag([M]),
+      hint:name==='Quadrat'?'Alle Seiten eines Quadrats sind gleich lang und alle Winkel sind rechte Winkel.':'Gegenüberliegende Seiten sind parallel und gleich lang. Gehe von '+lab[prv]+' aus genauso, wie man von '+lab[opp]+' nach '+lab[nxt]+' geht.',
+      steps:[`Lies ab: ${given.map(i=>`${lab[i]}(${V[i][0]}|${V[i][1]})`).join(', ')}.`,`Von ${lab[opp]} nach ${lab[nxt]} geht man ${stepWords(dx,dy)}.`,`Gehe von ${lab[prv]} aus genauso: ${lab[prv]}(${V[prv][0]}|${V[prv][1]}) → ${M.label}(${M.x}|${M.y}).`],
+      answer:`<b>${M.label}(${M.x}|${M.y})</b>`,solFig:k.svg(sol)};
+  }
+};
+
+/* ===== C Ebene Figuren ===== */
+const QN=['Quadrat','Rechteck','Parallelogramm'];
+function quadShape(type){
+  for(let t=0;t<300;t++){let u,v;
+    if(type==='Quadrat'){if(Math.random()<.5){const s=rnd(2,5);u=[s,0];v=[0,s];}else{const a=pick([[1,1],[2,1],[1,2],[2,2],[3,1]]);u=a;v=[-a[1],a[0]];}}
+    else if(type==='Rechteck'){if(Math.random()<.5){const w=rnd(2,7),h=rnd(2,5);if(Math.max(w,h)/Math.min(w,h)<1.5)continue;u=[w,0];v=[0,h];}else{const a=pick([[1,1],[2,1],[1,2]]);const m=rnd(1,3),n=rnd(1,3);if(Math.max(m,n)/Math.min(m,n)<1.5)continue;u=[a[0]*m,a[1]*m];v=[-a[1]*n,a[0]*n];}}
+    else{if(Math.random()<.5){const w=rnd(3,6),s=pick([-2,-1,1,2]),h=rnd(2,4);u=[w,0];v=[s,h];}else{u=pick([[3,1],[4,1],[3,-1]]);v=pick([[1,2],[1,3],[0,3],[2,3]]);if(u[0]*v[0]+u[1]*v[1]===0)continue;}
+      if(Math.abs(Math.hypot(...u)-Math.hypot(...v))<0.3)continue;}
+    const P=[[0,0],u,[u[0]+v[0],u[1]+v[1]],v];
+    const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+    if(w>9||h>7)continue;
+    return P.map(p=>[p[0]-Math.min(...xs)+1,p[1]-Math.min(...ys)+1]).map(p=>[p[0],h+2-p[1]]);}
+}
+function quadFig(type){const P=quadShape(type);const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);const g=Grid(Math.max(...xs)+1,Math.max(...ys)+1,18,6);
+  return g.svg(`<polygon points="${P.map(p=>g.X(p[0])+','+g.Y(p[1])).join(' ')}" fill="#e9f1fa" stroke="#1d2733" stroke-width="2.2"/>`);}
+const QHINT='Prüfe mit dem Geodreieck: Gibt es rechte Winkel? (Mittellinie auf eine Seite legen – liegt die Nachbarseite auf der Kante?) Sind alle Seiten gleich lang? (Seiten messen.) Gedrehte Figuren sehen anders aus, haben aber dieselben Eigenschaften.';
+G.c1=(L)=>{
+  if(L===4&&Math.random()<.5){const R=shuffle([['Meine gegenüberliegenden Seiten sind parallel und gleich lang. Ich habe keinen rechten Winkel.','Parallelogramm'],['Ich habe 4 rechte Winkel. Alle meine Seiten sind gleich lang.','Quadrat'],['Ich habe 4 rechte Winkel. Nur gegenüberliegende Seiten sind gleich lang.','Rechteck'],['Ich bin ein Rechteck, aber alle vier Seiten sind gleich lang.','Quadrat'],['Ich bin ein Parallelogramm mit vier rechten Winkeln. Zwei meiner Seiten sind 5 cm lang, zwei sind 3 cm lang.','Rechteck']]).slice(0,3);
+    return {text:'Welches Viereck bin ich? Wähle bei jedem Rätsel aus.',input:{type:'matrix',cols:QN,rows:R.map(r=>({label:r[0]})),correct:R.map(r=>QN.indexOf(r[1])),wide:true},
+      hint:'Quadrat: 4 rechte Winkel, alle Seiten gleich lang. Rechteck: 4 rechte Winkel, gegenüberliegende Seiten gleich lang. Parallelogramm: gegenüberliegende Seiten parallel und gleich lang.',
+      steps:['Prüfe zuerst: Hat das Viereck rechte Winkel?','Wenn ja: Sind alle Seiten gleich lang? Dann Quadrat, sonst Rechteck. Wenn nein: Parallelogramm.'],answer:'<ul>'+R.map(r=>`<li>${r[0]} → <b>${r[1]}</b></li>`).join('')+'</ul>'};}
+  const types=L<=2?['Quadrat','Rechteck']:QN;
+  if(L===1){const t=pick(types);let P;do{P=quadShape(t);}while(P[0][1]!==P[1][1]&&P[0][0]!==P[1][0]);
+    const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);const g=Grid(Math.max(...xs)+1,Math.max(...ys)+1,22,6);
+    return {text:'Welches Viereck ist das?',fig:g.svg(`<polygon points="${P.map(p=>g.X(p[0])+','+g.Y(p[1])).join(' ')}" fill="#e9f1fa" stroke="#1d2733" stroke-width="2.2"/>`),
+      input:{type:'choice',options:types,correct:types.indexOf(t),col:false},hint:QHINT,steps:['Prüfe die Ecken mit dem Geodreieck auf rechte Winkel und miss die Seiten.',t==='Quadrat'?'Alle Seiten sind gleich lang und es gibt 4 rechte Winkel.':'Es gibt 4 rechte Winkel, aber nicht alle Seiten sind gleich lang.'],answer:`Das ist ein <b>${t}</b>.`};}
+  let ts=L===2?shuffle(['Quadrat','Rechteck',pick(types)]):shuffle([...QN,pick(QN)]).slice(0,L===3?3:4);
+  if(L>=3&&new Set(ts).size<2)ts=shuffle(QN);
+  return {text:'Welches Viereck ist es? Wähle bei jeder Figur den genauesten Namen.'+(L>=3?'<br><small>Manche Figuren sind gedreht.</small>':''),
+    input:{type:'matrix',cols:types,rows:ts.map((t,i)=>({label:'Figur '+LET[i],fig:quadFig(t)})),correct:ts.map(t=>types.indexOf(t))},hint:QHINT,
+    steps:['Prüfe bei jeder Figur zuerst mit dem Geodreieck: Gibt es rechte Winkel?','Dann: Sind alle Seiten gleich lang?'],answer:ts.map((t,i)=>`Figur ${LET[i]}: <b>${t}</b>`).join(', ')};
+};
+const PROPS=['Gegenüberliegende Seiten sind parallel.','Gegenüberliegende Seiten sind gleich lang.','Alle vier Winkel sind rechte Winkel.','Alle vier Seiten sind gleich lang.'];
+const PT={Quadrat:[1,1,1,1],Rechteck:[1,1,1,0],Parallelogramm:[1,1,0,0]};
+const QR_TASKS=[
+  {s:'„Jedes Quadrat ist auch ein Rechteck.“',c:'Das stimmt, weil ein Quadrat vier rechte Winkel hat und seine gegenüberliegenden Seiten gleich lang sind. Das sind genau die Eigenschaften eines Rechtecks.',w:['Das stimmt nicht, weil beim Quadrat alle Seiten gleich lang sind und beim Rechteck nicht.','Das stimmt, weil beide vier Ecken haben.','Das stimmt nicht, weil ein Quadrat keine rechten Winkel hat.']},
+  {s:'„Jedes Rechteck ist auch ein Quadrat.“',c:'Das stimmt nicht, weil bei einem Rechteck nicht alle vier Seiten gleich lang sein müssen.',w:['Das stimmt, weil beide vier rechte Winkel haben.','Das stimmt, weil beide vier Seiten haben.','Das stimmt nicht, weil ein Rechteck keine rechten Winkel hat.']},
+  {s:'„Jedes Rechteck ist auch ein Parallelogramm.“',c:'Das stimmt, weil beim Rechteck die gegenüberliegenden Seiten parallel und gleich lang sind.',w:['Das stimmt nicht, weil ein Parallelogramm schief ist.','Das stimmt nicht, weil ein Rechteck rechte Winkel hat.','Das stimmt, weil beide vier Ecken haben.'],erh:true},
+  {s:'„Jedes Parallelogramm ist auch ein Rechteck.“',c:'Das stimmt nicht, weil ein Parallelogramm keine rechten Winkel haben muss.',w:['Das stimmt, weil die gegenüberliegenden Seiten parallel sind.','Das stimmt, weil beide vier Seiten haben.','Das stimmt nicht, weil ein Parallelogramm keine parallelen Seiten hat.'],erh:true}];
+function qrTask(q){return {text:`Stimmt das? ${q.s} Wähle die richtige Antwort mit Begründung.`,input:mkChoice(q.c,q.w),
+  hint:'Vergleiche die Eigenschaften: Was muss ein Quadrat, ein Rechteck, ein Parallelogramm immer haben?',
+  steps:['Schreibe die Eigenschaften der beiden Vierecke auf.','Prüfe: Hat das erste Viereck <b>alle</b> Eigenschaften des zweiten?'],answer:q.c};}
+function c2base(L,v){
+  if(v==='qr')return qrTask(QR_TASKS[0]);
+  if(L===1){const T=pick([
+      {t:`Wie viele rechte Winkel hat ein ${pick(['Rechteck','Quadrat'])}?`,o:['4','2','1','keinen'],c:0,s:['Ein rechter Winkel sieht aus wie die Ecke eines Blatt Papiers.','Rechteck und Quadrat haben an jeder der 4 Ecken einen rechten Winkel.']},
+      {t:'Bei einem Quadrat sind …',o:['alle vier Seiten gleich lang.','nur zwei Seiten gleich lang.','alle Seiten verschieden lang.'],c:0,s:['Miss jede Seite eines Quadrats mit dem Geodreieck.','Alle vier Seiten sind gleich lang.']},
+      {t:'Bei einem Rechteck sind die gegenüberliegenden Seiten …',o:['gleich lang.','verschieden lang.','immer 5 cm lang.'],c:0,s:['Gegenüberliegend heißt: Die Seiten liegen sich gegenüber (oben–unten, links–rechts).','Diese Seiten sind beim Rechteck gleich lang.']},
+      {t:'Ein Viereck hat 4 rechte Winkel. Zwei Seiten sind 6 cm lang, zwei Seiten sind 3 cm lang. Welches Viereck ist es?',o:['Rechteck','Quadrat'],c:0,s:['4 rechte Winkel: Es ist ein Rechteck oder ein Quadrat.','Nicht alle Seiten sind gleich lang, also ist es kein Quadrat.']}]);
+    return {text:T.t,input:{type:'choice',options:T.o,correct:T.c,col:true},hint:'Denke an die Eigenschaften: rechte Winkel, gleich lange Seiten, parallele Seiten.',steps:T.s,answer:`<b>${T.o[T.c]}</b>`};}
+  if(L===4)return qrTask(pick(QR_TASKS));
+  const figs=L===2?['Quadrat','Rechteck']:QN;const rows=L===2?shuffle([0,1,2,3]).slice(0,rnd(3,4)).sort():shuffle([0,1,2,3]).slice(0,3).sort();
+  return {text:'Welche Eigenschaft hat die Figur <b>immer</b>? Setze ein Häkchen bei jeder richtigen Eigenschaft.',
+    input:{type:'checks',rows:rows.map(i=>PROPS[i]),cols:figs,correct:rows.map(i=>figs.map(f=>!!PT[f][i]))},
+    hint:'Stell dir jede Figur vor oder zeichne sie. Ein Parallelogramm muss keine rechten Winkel haben.',
+    steps:['Quadrat: alles stimmt – parallel, gleich lang, rechte Winkel, alle Seiten gleich.','Rechteck: wie das Quadrat, aber nicht alle vier Seiten gleich lang.',...(L===3?['Parallelogramm: gegenüberliegende Seiten parallel und gleich lang, aber keine rechten Winkel nötig.']:[])],
+    answer:'<ul>'+rows.map(i=>`<li>${PROPS[i]} → ${figs.filter(f=>PT[f][i]).join(', ')||'bei keiner'}</li>`).join('')+'</ul>'};
+};
+
+/* ===== D Körper ===== */
+const K5=['Würfel','Quader','Zylinder','Kegel','Kugel'];
+const K7=['Würfel','Quader','Zylinder','Kegel','Kugel','Pyramide','Dreiecksprisma'];
+const KDESC={'Würfel':'6 gleich große Quadrate als Flächen','Quader':'6 Rechtecke als Flächen','Zylinder':'zwei Kreise als Grund- und Deckfläche und eine gekrümmte Fläche','Kegel':'eine Kreisfläche und eine Spitze','Kugel':'nur eine gekrümmte Fläche, keine Ecken und keine Kanten','Pyramide':'ein Quadrat als Grundfläche und 4 Dreiecke, die in einer Spitze zusammenlaufen','Dreiecksprisma':'zwei Dreiecke (vorne und hinten) und drei Rechtecke'};
+const bodyFig=n=>BODY[n]({size:96});
+function d1base(L,v){
+  if(v==='explain'||(L===3&&Math.random()<.35))return {text:'Was ist der Unterschied zwischen einem <b>Körper</b> und einer <b>ebenen Figur</b>? Wähle die richtige Erklärung.',
+    input:mkChoice('Ein Körper ist räumlich: Er hat eine Länge, eine Breite und eine Höhe und man kann ihn anfassen. Eine ebene Figur ist flach, sie liegt ganz in einer Ebene.',['Ein Körper ist immer größer als eine ebene Figur.','Eine ebene Figur hat Ecken, ein Körper hat nie Ecken.','Ein Körper ist rund, eine ebene Figur ist eckig.']),
+    hint:'Denke an einen Würfel und an ein Quadrat. Was kannst du in die Hand nehmen?',steps:['Ein Würfel ist räumlich, man kann ihn anfassen.','Ein Quadrat ist flach, es liegt auf dem Papier.'],answer:'Ein Körper ist räumlich (Länge, Breite, Höhe). Eine ebene Figur ist flach.'};
+  if(L===1){const n=pick(K5);return {text:'Wie heißt dieser Körper?',fig:bodyFig(n),input:{type:'choice',options:K5,correct:K5.indexOf(n),col:false},
+    hint:'Hat der Körper Ecken? Ist er rund? Hat er Kreise als Flächen?',steps:[`Achte auf die Flächen: ${KDESC[n]}.`],answer:`Das ist ein <b>${n}</b>.`};}
+  if(L===2&&v!=='name'&&Math.random()<.5){const pairs=shuffle([['Würfel','Quadrat'],['Kugel','Kreis'],['Quader','Rechteck'],['Pyramide','Dreieck'],['Zylinder','Kreis']]).slice(0,2);
+    const items=shuffle([...pairs.map(p=>[p[0],0]),...pairs.map(p=>[p[1],1])]);
+    return {text:'Ist es ein Körper oder eine ebene Figur? Wähle bei jeder Abbildung aus.',input:{type:'matrix',cols:['Körper','ebene Figur'],rows:items.map((it,i)=>({label:(i+1)+'.',fig:it[1]?FLAT[it[0]]():bodyFig(it[0])})),correct:items.map(it=>it[1])},
+      hint:'Körper sind räumlich gezeichnet (man sieht mehrere Seiten, oft gestrichelte Kanten). Ebene Figuren sind flach.',steps:['Schau: Ist die Abbildung räumlich (Schrägbild) oder flach?',...items.map((it,i)=>`${i+1}. ${it[0]} → ${it[1]?'ebene Figur':'Körper'}`)],
+      answer:items.map((it,i)=>`${i+1}. ${it[0]}: <b>${it[1]?'ebene Figur':'Körper'}</b>`).join(', ')};}
+  if(L===4){const R=shuffle(K7).slice(0,3);
+    return {text:'Welcher Körper bin ich? Wähle bei jedem Steckbrief aus.',input:{type:'matrix',cols:K7,rows:R.map(n=>({label:'Ich habe '+KDESC[n]+'.'})),correct:R.map(n=>K7.indexOf(n)),wide:true},
+      hint:'Stell dir die Körper vor: Welche Flächen haben sie? Sind sie rund oder eckig?',steps:R.map(n=>`${KDESC[n]} → ${n}`),answer:'<ul>'+R.map(n=>`<li>${KDESC[n]} → <b>${n}</b></li>`).join('')+'</ul>'};}
+  const pool=L===3?K7:K5;const ns=shuffle(pool).slice(0,L===3?4:4);
+  return {text:'Wie heißen die Körper? Wähle bei jeder Abbildung den Fachbegriff.',input:{type:'matrix',cols:pool,rows:ns.map((n,i)=>({label:(i+1)+'.',fig:bodyFig(n)})),correct:ns.map(n=>pool.indexOf(n))},
+    hint:'Schau auf die Flächen: Quadrate, Rechtecke, Dreiecke, Kreise? Gibt es eine Spitze?',steps:ns.map((n,i)=>`${i+1}. ${KDESC[n]} → ${n}`),answer:ns.map((n,i)=>`${i+1}. <b>${n}</b>`).join(', ')};
+};
+const EKF={'Würfel':[8,12,6],'Quader':[8,12,6],'Dreiecksprisma':[6,9,5],'Pyramide':[5,8,5],'Dreieckspyramide':[4,6,4]};
+const EKF_HINT='Zähle sorgfältig und denke an die verdeckten (gestrichelten) Kanten. Ecken: Punkte, an denen Kanten zusammentreffen. Kanten: Linien. Flächen: Seiten des Körpers.';
+G.d2=(L)=>{
+  if(L===1){const n=pick(['Würfel','Quader']);const i=rnd(0,2);const W=['Ecken','Kanten','Flächen'][i];
+    return {text:`Wie viele <b>${W}</b> hat ein ${n}?`,fig:bodyFig(n),input:{type:'nums',fields:[{label:W+':',value:EKF[n][i]}]},hint:EKF_HINT,
+      steps:[['Zähle oben 4 Ecken und unten 4 Ecken.','Zähle oben 4, unten 4 und an der Seite 4 Kanten.','Vorne, hinten, oben, unten, links, rechts.'][i]],answer:`Ein ${n} hat <b>${EKF[n][i]} ${W}</b>.`};}
+  let n,desc=null,vals;
+  if(L===2)n=pick(['Würfel','Quader']);
+  else if(L===3)n=pick(['Dreiecksprisma','Pyramide','Dreieckspyramide']);
+  else{const m=pick([5,6,8]);const pr=Math.random()<.5;const nm={5:'Fünfeck',6:'Sechseck',8:'Achteck'}[m];
+    n=pr?`Prisma mit einem ${nm} als Grundfläche`:`Pyramide mit einem ${nm} als Grundfläche`;vals=pr?[2*m,3*m,m+2]:[m+1,2*m,m+1];
+    desc=pr?[`Grund- und Deckfläche haben je ${m} Ecken: ${m} + ${m} = ${2*m} Ecken.`,`Kanten: ${m} unten + ${m} oben + ${m} Seitenkanten = ${3*m}.`,`Flächen: Grund- und Deckfläche + ${m} Rechtecke = ${m+2}.`]
+      :[`Ecken: ${m} an der Grundfläche + 1 Spitze = ${m+1}.`,`Kanten: ${m} an der Grundfläche + ${m} zur Spitze = ${2*m}.`,`Flächen: 1 Grundfläche + ${m} Dreiecke = ${m+1}.`];}
+  vals=vals||EKF[n];
+  const fields=['Ecken','Kanten','Flächen'].map((w,i)=>({label:w+':',value:vals[i]}));
+  const st=desc||{'Würfel':['Ecken: oben 4, unten 4 → 8.','Kanten: oben 4, unten 4, senkrecht 4 → 12.','Flächen: vorne, hinten, oben, unten, links, rechts → 6.'],'Quader':['Ecken: oben 4, unten 4 → 8.','Kanten: oben 4, unten 4, senkrecht 4 → 12.','Flächen: vorne, hinten, oben, unten, links, rechts → 6.'],
+    'Dreiecksprisma':['Ecken: vorne 3, hinten 3 → 6.','Kanten: vorne 3, hinten 3, verbindende 3 → 9.','Flächen: 2 Dreiecke + 3 Rechtecke → 5.'],'Pyramide':['Ecken: 4 an der Grundfläche + 1 Spitze → 5.','Kanten: 4 an der Grundfläche + 4 zur Spitze → 8.','Flächen: 1 Quadrat + 4 Dreiecke → 5.'],
+    'Dreieckspyramide':['Ecken: 3 an der Grundfläche + 1 Spitze → 4.','Kanten: 3 an der Grundfläche + 3 zur Spitze → 6.','Flächen: 1 Grundfläche + 3 Dreiecke → 4.']}[n];
+  return {text:`Gib die Anzahl der Ecken, Kanten und Flächen an${desc?'':' (denke an die verdeckten, gestrichelten Kanten)'}: <b>${n.includes('mit')?n:(n==='Pyramide'?'quadratische Pyramide':n)}</b>${desc?'. <br><small>Tipp: Stell dir den Körper vor oder skizziere ihn.</small>':''}`,
+    fig:desc?null:bodyFig(n),input:{type:'nums',fields},hint:EKF_HINT,steps:st,answer:`Ecken: <b>${vals[0]}</b>, Kanten: <b>${vals[1]}</b>, Flächen: <b>${vals[2]}</b>.`};
+};
+G.d3=(L)=>{
+  const r=Math.random();
+  if(L===3&&r<.6||L===4&&r<.3){const dims=pick([[6,3,4],[5,4,6],[4,4,4],[7,2,4],[3,5,4]]);const modes=shuffle(['correct','solid','wrongdash','nohidden']).slice(0,3);if(!modes.includes('correct'))modes[0]='correct';const ms=shuffle(modes);
+    const nm=dims[0]===dims[1]&&dims[1]===dims[2]?'Würfels':'Quaders';
+    const why={solid:'Hier fehlen die gestrichelten Linien: Verdeckte Kanten müssen gestrichelt sein.',wrongdash:'Hier sind die falschen Kanten gestrichelt. Gestrichelt werden nur die Kanten, die man nicht sehen kann.',nohidden:'Hier fehlen die verdeckten Kanten ganz. Sie müssen gestrichelt eingezeichnet werden.'};
+    return {text:`Welches Schrägbild eines ${nm} ist richtig gezeichnet?`,
+      input:{type:'matrix',single:true,cols:['richtig','falsch'],rows:ms.map((m,i)=>({label:'Bild '+LET[i],fig:body3D(...BOX(...dims),{mode:m,size:100})})),correct:ms.map(m=>m==='correct'?0:1)},
+      hint:'Im Schrägbild werden die Kanten, die man nicht sehen kann (hinten unten links), gestrichelt gezeichnet.',
+      steps:['Suche die Ecke hinten unten links. Diese Ecke ist verdeckt.','Die drei Kanten, die von dieser Ecke ausgehen, müssen gestrichelt sein. Alle anderen Kanten sind durchgezogen.',...ms.filter(m=>m!=='correct').map(m=>`Bild ${LET[ms.indexOf(m)]}: ${why[m]}`)],
+      answer:`Richtig ist <b>Bild ${LET[ms.indexOf('correct')]}</b>.`};}
+  if(L===3){const n=pick(['Würfel','Quader','Dreiecksprisma','Pyramide']);const opts=['Würfel','Quader','Dreiecksprisma','Pyramide'];
+    return {text:'Dieses Schrägbild zeigt einen Körper. Welchen?',fig:bodyFig(n),input:{type:'choice',options:opts,correct:opts.indexOf(n),col:false},hint:'Schau dir die vordere Fläche an: Ist sie ein Quadrat, ein Rechteck oder ein Dreieck? Gibt es eine Spitze?',steps:[`Der Körper hat ${KDESC[n]}.`],answer:`Das ist ein <b>${n}</b>.`};}
+  if(r<.65){const n=pick(['Würfel','Quader']);const q=pick([['gestrichelt (verdeckt)',3],['durchgezogen (sichtbar)',9]]);
+    return {text:`Im Schrägbild eines ${n==='Würfel'?'Würfels':'Quaders'}: Wie viele Kanten werden <b>${q[0]}</b> gezeichnet?`,fig:bodyFig(n),input:{type:'nums',fields:[{label:'Anzahl:',value:q[1]}]},
+      hint:'Ein Quader hat 12 Kanten. Verdeckt sind die Kanten an der Ecke hinten unten links.',steps:['Ein Würfel und ein Quader haben je 12 Kanten.','An der verdeckten Ecke hinten unten links treffen 3 Kanten zusammen. Sie sind gestrichelt.','12 − 3 = 9 Kanten sind durchgezogen.'],answer:`<b>${q[1]}</b> Kanten.`};}
+  const n=pick([['Würfel',[3,3,3],'einen Würfel mit 3 cm Kantenlänge'],['Quader',[4,2,3],'einen Quader: 4 cm lang, 2 cm hoch, 3 cm tief'],['Quader',[5,3,2],'einen Quader: 5 cm lang, 3 cm hoch, 2 cm tief']]);
+  return {text:`<b>Zeichne im Heft:</b> Zeichne das Schrägbild für ${n[2]}. Vergleiche danach mit der Musterzeichnung.`,
+    input:{type:'self',model:body3D(...BOX(...n[1]),{size:130}),criteria:['Die vordere Fläche ist in wahrer Größe gezeichnet (Länge × Höhe).','Die nach hinten laufenden Kanten sind schräg und kürzer gezeichnet, so wie ihr es im Unterricht gelernt habt.','Die drei verdeckten Kanten (hinten unten links) sind gestrichelt.','Alle 12 Kanten sind eingezeichnet.']},
+    hint:'Zeichne zuerst die vordere Fläche. Zeichne dann von den Ecken aus die schrägen Kanten nach hinten. Verbinde zum Schluss die hinteren Ecken.',
+    steps:['Vorderfläche zeichnen.','Von jeder Ecke eine schräge Kante nach hinten zeichnen (alle gleich lang und parallel).','Hintere Ecken verbinden.','Verdeckte Kanten stricheln.'],answer:'Siehe Musterzeichnung.'};
+};
+
+/* ===== E Netze ===== */
+const NET_K=['Würfel','Quader','Dreiecksprisma','Pyramide','Zylinder','Kegel'];
+const NET_DESC={'Würfel':'6 gleich große Quadrate','Quader':'6 Rechtecke, je zwei gleich groß','Dreiecksprisma':'2 Dreiecke und 3 Rechtecke','Pyramide':'1 Quadrat und 4 Dreiecke','Zylinder':'1 Rechteck und 2 Kreise','Kegel':'1 Kreisausschnitt und 1 Kreis'};
+function cuboidNetTask(withCm){
+  for(let t=0;t<300;t++){
+    const dims=shuffle([2,3,4,5]).slice(0,3);const [a,b,c]=dims; // a=Länge, b=Breite(Tiefe), c=Höhe in Kästchen
+    if(2*a+2*b>17)continue;
+    const ws=[a,b,a,b];const xs=[0,a,a+b,2*a+b];
+    const flapH=i=>ws[i]===a?b:a; // Höhe der Deckel-Fläche an Fläche i
+    const j=pick([0,1,2,3]); // vorhandener unterer Deckel an Fläche j
+    const kTop=pick([0,1,2,3]); // richtige Position oben
+    const tops=[0,1,2,3].filter(i=>i!==kTop);const kWrongSize=pick(tops);
+    const bots=[0,1,2,3].filter(i=>i!==j&&Math.abs(i-j)>=1);const kBot=pick(bots);
+    const maxH=Math.max(...[0,1,2,3].map(flapH),c+1);
+    const top0=maxH+1,rows=top0+c+maxH+1,cols=2*a+2*b+(withCm?5:2);
+    if(rows>17)continue;
+    const g=Grid(cols,rows,16,6);
+    const R=(x,y,w,h,extra)=>`<rect x="${g.X(x+1)}" y="${g.Y(y)}" width="${w*g.c}" height="${h*g.c}" ${extra}/>`;
+    const st='fill="#e9f1fa" stroke="#1d2733" stroke-width="2"';
+    let s='';ws.forEach((w,i)=>s+=R(xs[i],top0,w,c,st));
+    s+=R(xs[j],top0+c,ws[j],flapH(j),st);
+    const cand=[{lab:'',x:xs[kTop],y:top0-flapH(kTop),w:ws[kTop],h:flapH(kTop),ok:true},
+      {lab:'',x:xs[kWrongSize],y:top0-(flapH(kWrongSize)===c?c+1:c),w:ws[kWrongSize],h:(flapH(kWrongSize)===c?c+1:c),ok:false},
+      {lab:'',x:xs[kBot],y:top0+c,w:ws[kBot],h:flapH(kBot),ok:false}];
+    // Überlappung mit vorhandenem Deckel vermeiden
+    if(cand[2].x<xs[j]+ws[j]&&xs[j]<cand[2].x+cand[2].w)continue;
+    if(cand[1].h===cand[1].w&&ws[kWrongSize]===flapH(kWrongSize))continue;
+    const order=shuffle([0,1,2]);order.forEach((ci,i)=>cand[ci].lab=LET[i]);
+    let s2=s;cand.forEach(cd=>{s2+=R(cd.x,cd.y,cd.w,cd.h,'fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="6 4"');s2+=txt(g.X(cd.x+1+cd.w/2),g.Y(cd.y+cd.h/2),cd.lab,'lbl');});
+    const ok=cand.find(cd=>cd.ok);
+    const cm=v=>fmt(v/2)+' cm';
+    if(withCm){
+      // Maße beschriften
+      let s3=s;s3+=txt(g.X(xs[0]+1+a/2),g.Y(top0)-9,cm(a),'lbls')+txt(g.X(xs[1]+1+b/2),g.Y(top0)-9,cm(b),'lbls')+txt(g.X(xs[3]+1+b)+4,g.Y(top0+c/2),cm(c),'lbls','start');
+      return {text:'Das Netz eines Quaders ist nicht vollständig. Eine Fläche fehlt. Welche Maße hat die fehlende Fläche?',fig:g.svg(s3),board:{grid:g,base:s3},
+        input:{type:'nums',unordered:true,fields:[{label:'Länge:',unit:'cm',value:a/2},{label:'Breite:',unit:'cm',value:b/2}]},
+        hint:'Ein Quader hat immer zwei gleiche gegenüberliegende Flächen. Die fehlende Fläche ist genauso groß wie die vorhandene Deckel-Fläche.',
+        steps:['Der Quader hat 6 Flächen: Es sind nur 5 da.','Die Fläche unten am Streifen ist der Boden. Der Deckel fehlt.',`Der Deckel ist genauso groß wie der Boden: ${cm(a)} × ${cm(b)}.`],answer:`Die fehlende Fläche ist <b>${cm(a)} × ${cm(b)}</b> groß.`};}
+    return {text:'Das Netz eines Quaders ist nicht vollständig. Eine Fläche fehlt. An welche Stelle (A, B oder C) passt die fehlende Fläche in der richtigen Größe?',fig:g.svg(s2),board:{grid:g,base:s2},
+      input:{type:'choice',options:['A','B','C'],correct:LET.indexOf(ok.lab),col:false},
+      hint:'Ein Quader hat einen Boden und einen Deckel. Beide sind gleich groß. Ist der Boden schon da, muss der Deckel auf die andere Seite des Streifens.',
+      steps:['Der Streifen aus 4 Flächen bildet die Seiten. Unten hängt schon der Boden.','Der Deckel muss also oben an den Streifen.','Er muss so groß sein wie der Boden: Seite an Seite muss genau passen (gleiche Kantenlänge).',`Das ist Stelle ${ok.lab}.`],
+      answer:`Stelle <b>${ok.lab}</b>.`,solFig:g.svg(s+R(ok.x,ok.y,ok.w,ok.h,'fill="#d7f0dc" stroke="#1b7a2f" stroke-width="2.5"'))};
+  }
+}
+function e1base(L){
+  if(L===1){const n=pick(['Würfel','Quader','Zylinder']);const o=['Würfel','Quader','Zylinder'];
+    return {text:'Aus diesem Netz kann man einen Körper falten. Welchen?',fig:netFig(n),input:{type:'choice',options:o,correct:o.indexOf(n),col:false},hint:'Schau, welche Flächen das Netz hat: Quadrate, Rechtecke oder Kreise?',steps:[`Das Netz hat ${NET_DESC[n]}.`],answer:`Ein <b>${n}</b>.`};}
+  if(L===2)return cuboidNetTask(false);
+  if(L===3){const ns=shuffle(NET_K.slice(2)).slice(0,2).concat([pick(['Würfel','Quader'])]);const sh=shuffle(ns);
+    return {text:'Welcher Körper entsteht aus dem Netz? Wähle bei jedem Netz aus.',input:{type:'matrix',cols:NET_K,rows:sh.map((n,i)=>({label:'Netz '+(i+1),fig:netFig(n)})),correct:sh.map(n=>NET_K.indexOf(n))},
+      hint:'Zähle die Flächen und schau ihre Form an: Dreiecke, Quadrate, Rechtecke, Kreise?',steps:sh.map((n,i)=>`Netz ${i+1}: ${NET_DESC[n]} → ${n}`),answer:sh.map((n,i)=>`Netz ${i+1}: <b>${n}</b>`).join(', ')};}
+  return Math.random()<.6?cuboidNetTask(true):(()=>{const n=pick(['Dreiecksprisma','Pyramide','Zylinder','Kegel']);
+    const q={'Dreiecksprisma':['Wie viele Flächen hat der Körper, der aus diesem Netz entsteht?',5],'Pyramide':['Wie viele Kanten hat der Körper, der aus diesem Netz entsteht?',8],'Zylinder':['Wie viele Flächen hat das Netz?',3],'Kegel':['Aus wie vielen Teilen besteht dieses Netz?',2]}[n];
+    return {text:q[0],fig:netFig(n),input:{type:'nums',fields:[{label:'Anzahl:',value:q[1]}]},hint:'Überlege zuerst, welcher Körper aus dem Netz entsteht.',steps:[`Das Netz gehört zu einem ${n}: ${NET_DESC[n]}.`,n==='Pyramide'?'Kanten: 4 an der Grundfläche + 4 zur Spitze = 8.':`Zähle: ${q[1]}.`],answer:`<b>${q[1]}</b>`};})();
+};
+function cubeNetOf(valid){return pick(valid?CUBE_NETS:NON_NETS);}
+function e2base(L){
+  if(L===1){const val=Math.random()<.5;const net=cubeNetOf(val);
+    return {text:'Ist das ein Würfelnetz?',fig:cellsFig(net,30),input:{type:'choice',options:['ja','nein'],correct:val?0:1,col:false},
+      hint:'Falte das Netz in Gedanken: Wähle ein Quadrat als Boden und klappe die anderen hoch. Liegen zwei Quadrate übereinander, ist es kein Würfelnetz.',
+      steps:['Ein Würfelnetz hat 6 Quadrate.','Es dürfen nie mehr als 4 Quadrate in einer Reihe liegen und keine 2×2-Blöcke vorkommen.','Falte in Gedanken: Jede Fläche muss an eine andere Stelle des Würfels kommen.'],answer:val?'<b>Ja</b>, das ist ein Würfelnetz.':'<b>Nein</b>, beim Falten würden zwei Flächen übereinanderliegen.'};}
+  if(L===2){let vals;do{vals=[0,1,2,3].map(()=>Math.random()<.5);}while(vals.every(x=>x)||vals.every(x=>!x));
+    const nets=vals.map(cubeNetOf);
+    return {text:'Welche Netze sind Würfelnetze? Wähle bei jedem Netz aus.',input:{type:'matrix',cols:['ja','nein'],rows:nets.map((n,i)=>({label:'Netz '+LET[i],fig:cellsFig(n,22)})),correct:vals.map(x=>x?0:1)},
+      hint:'Falte jedes Netz in Gedanken. Achtung bei mehr als 4 Quadraten in einer Reihe oder bei einem 2×2-Block: Dann ist es kein Würfelnetz.',
+      steps:['Wähle in jedem Netz ein Quadrat als Boden.','Klappe die Nachbarn hoch. Prüfe: Kommt jede Fläche an einen anderen Platz?',...vals.map((x,i)=>`Netz ${LET[i]}: ${x?'ja':'nein'}`)],answer:vals.map((x,i)=>`Netz ${LET[i]}: <b>${x?'ja':'nein'}</b>`).join(', ')};}
+  const net=pick(CUBE_NETS);const faces=foldCube(net);
+  if(L===3){const nums=shuffle([1,2,3,4,5,6]);const i=rnd(0,5);const oppIdx=faces.indexOf(OPP[faces[i]]);const others=nums.filter((_,k)=>k!==i);
+    return {text:`Das Würfelnetz wird zu einem Würfel gefaltet. Welche Zahl liegt der <b>${nums[i]}</b> gegenüber?`,fig:cellsFig(net,36,nums),
+      input:{type:'choice',options:others.map(String),correct:others.indexOf(nums[oppIdx]),col:false},
+      hint:'Flächen, die im Netz nebeneinander liegen (eine gemeinsame Kante haben), liegen am Würfel nie gegenüber. In einer Reihe von drei Quadraten liegen das erste und das dritte gegenüber.',
+      steps:[`Streiche alle Zahlen, die direkt neben der ${nums[i]} liegen: Sie sind Nachbarn.`,'Suche eine Reihe von drei Quadraten, in der die gesuchte Fläche außen liegt. Das andere äußere Quadrat liegt gegenüber.',`Gegenüber der ${nums[i]} liegt die ${nums[oppIdx]}.`],answer:`Gegenüber der ${nums[i]} liegt die <b>${nums[oppIdx]}</b>.`};}
+  // L4: Augenzahlen, gegenüber = 7
+  const lab=new Array(6);const fs=shuffle(['B','N','E']);const vals=shuffle([1,2,3]);
+  fs.forEach((f,k)=>{lab[faces.indexOf(f)]=vals[k];lab[faces.indexOf(OPP[f])]=7-vals[k];});
+  const qi=rnd(0,5);const sol=lab[qi];const shown=lab.map((x,k)=>k===qi?'?':x);
+  return {text:'Bei einem Spielwürfel ergeben die Augenzahlen auf gegenüberliegenden Flächen zusammen immer 7. Welche Zahl gehört auf das Feld mit dem Fragezeichen?',fig:cellsFig(net,36,shown),
+    input:{type:'nums',fields:[{label:'Zahl:',value:sol}]},hint:'Finde zuerst die Fläche, die dem Fragezeichen gegenüberliegt. Dann rechne 7 minus diese Zahl.',
+    steps:['Suche die Fläche, die beim Falten gegenüber vom Fragezeichen liegt.',`Dort steht ${7-sol}.`,`7 − ${7-sol} = ${sol}.`],answer:`<b>${sol}</b>`};
+};
+
+const LVL=[null,{s:'★',n:'Einstieg'},{s:'★★',n:'Basis'},{s:'★★★',n:'Klassenarbeitsniveau'},{s:'★★★★',n:'Herausforderung'}];
+
+/* ---------- Abwechslung: Varianten je Niveau ---------- */
+function quaderSelf(){
+  const dims=pick([[4,2,3],[5,3,2],[6,2,4],[4,3,2],[5,2,3]]);const [a,b,c]=dims.map(x=>x/2); // cm
+  const cc=2*dims[0],bb=2*dims[1],hh=2*dims[2]; // Kästchen
+  const ws=[cc,bb,cc,bb],xs=[0,cc,cc+bb,2*cc+bb];const top0=bb+1;
+  const g=Grid(2*cc+2*bb+2,top0+hh+bb+2,9,6);const st='fill="#e9f1fa" stroke="#1d2733" stroke-width="1.6"';
+  const Rr=(x,y,w,h)=>`<rect x="${g.X(x+1)}" y="${g.Y(y)}" width="${w*g.c}" height="${h*g.c}" ${st}/>`;
+  let s='';ws.forEach((w,i)=>s+=Rr(xs[i],top0,w,hh));s+=Rr(0,top0-bb,cc,bb)+Rr(0,top0+hh,cc,bb);
+  return {kind:'self',text:`<b>Zeichne im Heft:</b> Zeichne mit dem Geodreieck ein vollständiges Netz eines Quaders. Er ist <b>${fmt(a)} cm</b> lang, <b>${fmt(b)} cm</b> breit und <b>${fmt(c)} cm</b> hoch. Vergleiche danach mit der Musterzeichnung.`,
+    input:{type:'self',model:g.svg(s),criteria:[`Das Netz hat 6 Rechtecke.`,`Je zwei gegenüberliegende Flächen sind gleich groß: 2 × (${fmt(a)} cm × ${fmt(c)} cm), 2 × (${fmt(b)} cm × ${fmt(c)} cm), 2 × (${fmt(a)} cm × ${fmt(b)} cm).`,'Boden und Deckel liegen auf verschiedenen Seiten des Streifens.','Aneinanderstoßende Kanten sind gleich lang.','Alle Ecken sind rechte Winkel (mit dem Geodreieck gezeichnet).']},
+    hint:'Zeichne zuerst einen Streifen aus 4 Rechtecken nebeneinander (Vorderseite, Seite, Rückseite, Seite). Setze dann oben und unten je eine Fläche für Deckel und Boden an.',
+    steps:[`Streifen: ${fmt(a)} cm, ${fmt(b)} cm, ${fmt(a)} cm, ${fmt(b)} cm breit, jeweils ${fmt(c)} cm hoch.`,`Deckel (${fmt(a)} cm × ${fmt(b)} cm) oben an eine Fläche setzen, die ${fmt(a)} cm breit ist.`,`Boden (gleich groß) unten an eine Fläche setzen.`,'Mit dem Geodreieck auf rechte Winkel achten.'],answer:'Siehe Musterzeichnung. Es gibt mehrere richtige Quadernetze.'};
+}
+function e2reason(){const net=cubeNetOf(false);
+  return {kind:'reason',text:'Das ist <b>kein</b> Würfelnetz. Warum nicht? Wähle die richtige Begründung.',fig:cellsFig(net,30),
+    input:mkChoice('Beim Falten würden zwei Quadrate übereinanderliegen. Dafür bliebe eine Seite des Würfels offen.',['Es hat nicht genau 6 Quadrate.','Ein Würfelnetz muss immer wie ein Kreuz aussehen.','Die Quadrate sind nicht gleich groß.']),
+    hint:'Zähle zuerst die Quadrate. Falte dann in Gedanken: Was passiert mit den Flächen?',steps:['Das Netz hat 6 gleich große Quadrate – daran liegt es nicht.','Beim Falten kommen zwei Quadrate an dieselbe Stelle des Würfels.','Dafür bleibt eine andere Seite offen.'],answer:'Beim Falten liegen zwei Flächen übereinander, eine Würfelseite bleibt offen.'};}
+const VARIANTS={
+  e1:{1:['recog','cuboid'],2:['cuboid','recog'],3:['match','cuboid','self'],4:['cm','self','count']},
+  e2:{1:['yesno','opp'],2:['nets','opp'],3:['opp','reason','nets'],4:['eyes','reason']},
+  c2:{1:['basic'],2:['table','qr'],3:['table','qr'],4:['qr','table']},
+  d1:{1:['name','kf'],2:['name','kfm'],3:['name','explain'],4:['riddle','explain']},
+};
+const tag=(t,k)=>{t.kind=k;return t;};
+G.e1=(L,v)=>{const k=v||pick(VARIANTS.e1[L]);
+  if(k==='recog')return tag(e1base(1),k);
+  if(k==='cuboid')return tag(cuboidNetTask(false),k);
+  if(k==='match')return tag(e1base(3),k);
+  if(k==='cm')return tag(cuboidNetTask(true),k);
+  if(k==='self')return quaderSelf();
+  let t;do{t=e1base(4);}while(!t.text.startsWith('Wie viele')&&!t.text.startsWith('Aus wie'));return tag(t,'count');};
+G.e2=(L,v)=>{const k=v||pick(VARIANTS.e2[L]);
+  if(k==='yesno')return tag(e2base(1),k);if(k==='nets')return tag(e2base(2),k);if(k==='opp')return tag(e2base(3),k);if(k==='eyes')return tag(e2base(4),k);return e2reason();};
+G.c2=(L,v)=>{const k=v||pick(VARIANTS.c2[L]);
+  if(k==='qr'){if(L<=2)return tag(qrTask(pick(QR_TASKS.slice(0,2))),k);return tag(qrTask(pick(QR_TASKS)),k);}
+  if(k==='table')return tag(c2base(L===4?3:L),k);
+  return c2base(L);};
+
+G.d1=(L,v)=>{if(v)return d1base(L,v);const k=pick(VARIANTS.d1[L]);
+  if(k==='kf'){const it=pick([['Würfel',0],['Quadrat',1],['Kugel',0],['Kreis',1],['Quader',0],['Rechteck',1],['Zylinder',0],['Dreieck',1]]);
+    return tag({text:'Ist das ein Körper oder eine ebene Figur?',fig:it[1]?FLAT[it[0]]():bodyFig(it[0]),input:{type:'choice',options:['Körper','ebene Figur'],correct:it[1],col:false},
+      hint:'Ein Körper ist räumlich gezeichnet (man sieht mehrere Seiten, oft gestrichelte Kanten). Eine ebene Figur ist flach.',steps:[`Das ist ${it[1]?'eine ebene Figur':'ein Körper'}: ${it[0]}.`],answer:`<b>${it[1]?'ebene Figur':'Körper'}</b> (${it[0]})`},k);}
+  if(k==='kfm'){let t;do{t=d1base(2);}while(!t.text.startsWith('Ist es'));return tag(t,k);}
+  if(k==='name'){let t;do{t=d1base(L,L===2?'name':undefined);}while(L===3&&!t.text.startsWith('Wie heißen'));return tag(t,k);}
+  if(k==='explain')return tag(d1base(L,'explain'),k);
+  return tag(d1base(4),'riddle');};
+
+/* ---------- Eingaben darstellen und prüfen ---------- */
+function el(tag,attrs={},html=''){const e=document.createElement(tag);for(const k in attrs){if(k==='cls')e.className=attrs[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html)e.innerHTML=html;return e;}
+function svgPoint(svg,ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+
+function renderInput(task,box,onChange=()=>{}){
+  const inp=task.input;const st={ans:null};box.innerHTML='';
+  if(inp.type==='choice'){
+    st.ans=null;const wrap=el('div',{cls:'opts'+(inp.col?' col':'')});
+    inp.options.forEach((o,i)=>{const b=el('button',{cls:'opt',type:'button',onclick:()=>{st.ans=i;[...wrap.children].forEach((c,k)=>c.classList.toggle('sel',k===i));onChange();}},o);wrap.appendChild(b);});
+    box.appendChild(wrap);
+    st.empty=()=>st.ans===null;st.mark=()=>{};
+  }
+  else if(inp.type==='matrix'){
+    st.ans=inp.rows.map(()=>null);const rowsEl=[];
+    inp.rows.forEach((r,ri)=>{const row=el('div',{cls:'mrow'});
+      if(r.fig)row.appendChild(el('div',{},r.fig));
+      row.appendChild(el('div',{cls:'ml',style:r.fig?'':'flex:1 1 100%'},r.label));
+      const o=el('div',{cls:'opts'});
+      inp.cols.forEach((c,ci)=>o.appendChild(el('button',{cls:'opt',type:'button',onclick:()=>{st.ans[ri]=ci;[...o.children].forEach((x,k)=>x.classList.toggle('sel',k===ci));row.classList.remove('bad','good');onChange();}},c)));
+      row.appendChild(o);box.appendChild(row);rowsEl.push(row);});
+    st.empty=()=>st.ans.some(a=>a===null);
+    st.mark=res=>rowsEl.forEach((r,i)=>{r.classList.toggle('bad',st.ans[i]!==inp.correct[i]);r.classList.toggle('good',st.ans[i]===inp.correct[i]);});
+  }
+  else if(inp.type==='checks'){
+    st.ans=inp.rows.map(()=>inp.cols.map(()=>false));st.touched=false;
+    const t=el('table',{cls:'chk'});let h='<tr><th>Eigenschaft</th>'+inp.cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';t.innerHTML=h;const cells=[];
+    inp.rows.forEach((r,ri)=>{const tr=el('tr');tr.appendChild(el('td',{},r));cells[ri]=[];
+      inp.cols.forEach((c,ci)=>{const td=el('td');const cb=el('input',{type:'checkbox','aria-label':r+' – '+c});cb.addEventListener('change',()=>{st.ans[ri][ci]=cb.checked;st.touched=true;td.classList.remove('bad');onChange();});td.appendChild(cb);tr.appendChild(td);cells[ri][ci]=td;});
+      t.appendChild(tr);});
+    box.appendChild(t);
+    st.empty=()=>!st.touched;
+    st.mark=()=>cells.forEach((row,ri)=>row.forEach((td,ci)=>td.classList.toggle('bad',st.ans[ri][ci]!==inp.correct[ri][ci])));
+  }
+  else if(inp.type==='nums'||inp.type==='coords'){
+    const fields=[];const wrap=el('div',{cls:'numrow'});
+    if(inp.type==='nums'){inp.fields.forEach(f=>{const lab=el('label',{},`<span>${f.label}</span>`);const i=el('input',{type:'text',cls:'num',inputmode:'decimal',autocomplete:'off'});i.addEventListener('input',onChange);lab.appendChild(i);if(f.unit)lab.appendChild(el('span',{},f.unit));wrap.appendChild(lab);fields.push([lab,i]);});}
+    else{inp.points.forEach(p=>{const lab=el('label',{},`<b>${p.label}</b> (`);const ix=el('input',{type:'text',cls:'co',inputmode:'numeric','aria-label':p.label+' x-Koordinate',autocomplete:'off'});const iy=el('input',{type:'text',cls:'co',inputmode:'numeric','aria-label':p.label+' y-Koordinate',autocomplete:'off'});
+      ix.addEventListener('input',onChange);iy.addEventListener('input',onChange);lab.appendChild(ix);lab.appendChild(el('span',{},'|'));lab.appendChild(iy);lab.appendChild(el('span',{},')'));wrap.appendChild(lab);fields.push([lab,ix],[lab,iy]);});}
+    box.appendChild(wrap);
+    if(inp.type==='nums'&&inp.fields.some(f=>f.unit==='cm'))box.appendChild(el('div',{cls:'taphint'},'Beispiel: 3,5'));
+    st.get=()=>fields.map(f=>f[1].value);
+    Object.defineProperty(st,'ans',{get:()=>st.get(),configurable:true});
+    st.empty=()=>st.get().some(v=>v.trim()==='');
+    st.mark=res=>{const ok=res.fieldOk||[];fields.forEach((f,i)=>f[0].classList.toggle('bad',ok[i]===false));};
+  }
+  else if(inp.type==='tap'){
+    const taps=[];const fig=el('div');const hint=el('div',{cls:'taphint'});
+    const reset=el('button',{cls:'btn sec small',type:'button',onclick:()=>{taps.length=0;draw();onChange();}},'Zurücksetzen');
+    const draw=()=>{fig.innerHTML=inp.grid.svg(inp.render(taps),'fig tap');const svg=fig.querySelector('svg');
+      svg.addEventListener('pointerdown',ev=>{ev.preventDefault();const p=svgPoint(svg,ev);const s=inp.grid.snap(p.x,p.y);if(!s)return;
+        if(inp.n===1)taps[0]=s;else if(taps.length<inp.n)taps.push(s);else{taps.length=0;taps.push(s);}draw();onChange();});
+      hint.textContent=inp.n===1?'Tippe auf einen Punkt.':(taps.length<inp.n?`Tippe Punkt ${inp.labels[taps.length]} an.`:'');};
+    draw();box.appendChild(fig);box.appendChild(hint);box.appendChild(reset);
+    st.ans=taps;st.empty=()=>taps.length<inp.n;st.mark=()=>{};
+  }
+  else if(inp.type==='draw'){
+    const B=makeBoard(box,inp.grid,inp.base,{onChange});
+    Object.defineProperty(st,'ans',{get:()=>B.gridLines(),configurable:true});
+    st.board=B;st.empty=()=>B.lines.length===0;st.mark=()=>{};
+  }
+  else if(inp.type==='self'){
+    st.ans='self';st.empty=()=>false;st.mark=()=>{};
+    box.appendChild(el('div',{cls:'info'},'Zeichne die Aufgabe mit Bleistift und Geodreieck in dein Heft. Tippe dann auf „Antwort prüfen“, um die Musterzeichnung zu sehen.'));
+  }
+  return st;
+}
+function checkAnswer(task,ans){
+  const inp=task.input;
+  if(inp.type==='choice'){const ok=ans===inp.correct;return{ok,msg:ok?'':(task.why?.[ans]||'Das stimmt leider nicht.')};}
+  if(inp.type==='matrix'){const n=ans.filter((a,i)=>a===inp.correct[i]).length;const ok=n===ans.length;return{ok,msg:ok?'':`${n} von ${ans.length} sind richtig. Die orange markierten stimmen noch nicht.`};}
+  if(inp.type==='checks'){let n=0,t=0;ans.forEach((r,i)=>r.forEach((v,j)=>{t++;if(v===inp.correct[i][j])n++;}));const ok=n===t;return{ok,msg:ok?'':`${n} von ${t} Kästchen stimmen. Die orange markierten Kästchen stimmen noch nicht.`};}
+  if(inp.type==='nums'){const vals=ans.map(parseNum);
+    if(vals.some(v=>isNaN(v)))return{ok:false,msg:'Bitte gib nur Zahlen ein (z. B. 4 oder 2,5).',fieldOk:vals.map(v=>!isNaN(v))};
+    let fieldOk;
+    if(inp.unordered){const want=inp.fields.map(f=>f.value).sort((a,b)=>a-b),got=vals.slice().sort((a,b)=>a-b);const all=want.every((w,i)=>near(w,got[i]));fieldOk=vals.map(v=>all||want.some(w=>near(w,v)));}
+    else fieldOk=vals.map((v,i)=>Math.abs(v-inp.fields[i].value)<=(inp.fields[i].tol||0)+1e-6);
+    const ok=fieldOk.every(x=>x);return{ok,fieldOk,msg:ok?'':(task.diag?.(ans)||(inp.fields.length>1?'Mindestens eine Zahl stimmt noch nicht (orange markiert).':'Das stimmt leider nicht.'))};}
+  if(inp.type==='coords'){const vals=ans.map(parseNum);
+    if(vals.some(v=>isNaN(v)))return{ok:false,msg:'Bitte trage in jedes Feld eine Zahl ein.',fieldOk:vals.map(v=>!isNaN(v))};
+    const fieldOk=vals.map((v,i)=>{const p=inp.points[Math.floor(i/2)];return v===(i%2?p.y:p.x);});const ok=fieldOk.every(x=>x);
+    return{ok,fieldOk,msg:ok?'':(task.diag?.(ans)||'Mindestens eine Koordinate stimmt noch nicht (orange markiert).')};}
+  if(inp.type==='tap'||inp.type==='draw')return inp.check(ans);
+  if(inp.type==='self')return{ok:true,self:true};
+}
+function answerText(task,ans){
+  const inp=task.input;if(ans==null)return '<i>Das kann ich noch nicht.</i>';
+  if(inp.type==='choice')return inp.options[ans];
+  if(inp.type==='matrix')return inp.rows.map((r,i)=>`${r.fig?r.label:r.label} → ${inp.cols[ans[i]]}`).join('<br>');
+  if(inp.type==='checks')return inp.cols.map((c,j)=>`${c}: ${inp.rows.filter((r,i)=>ans[i][j]).map(r=>r.replace('.','')).join('; ')||'nichts angekreuzt'}`).join('<br>');
+  if(inp.type==='nums')return inp.fields.map((f,i)=>`${f.label} ${esc(ans[i])} ${f.unit||''}`).join(', ');
+  if(inp.type==='coords')return inp.points.map((p,i)=>`${p.label}(${esc(ans[2*i])}|${esc(ans[2*i+1])})`).join(', ');
+  if(inp.type==='tap')return inp.grid.svg(inp.render(ans));
+  if(inp.type==='draw')return inp.grid.svg(inp.base+ans.map(inp.lineSVG).join(''));
+  return '';
+}
+function solutionHTML(task){
+  let h=`<ol class="steps">${task.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p><b>Lösung:</b> ${task.answer}</p>`;
+  if(task.input.type==='tap')h+=task.input.grid.svg(task.input.render(task.input.sol,'lng'));
+  else if(task.input.type==='draw')h+=task.input.grid.svg(task.input.solInner);
+  else if(task.solFig)h+=task.solFig;
+  if(task.input.type==='self')h+=`<div>${task.input.model}</div><ul>${task.input.criteria.map(c=>`<li>${c}</li>`).join('')}</ul>`;
+  return h;
+}
+function taskHead(task,box,interactive=true){box.innerHTML='';box.appendChild(el('div',{cls:'task-text'},task.text));
+  if(task.board&&interactive){const b=el('div');box.appendChild(b);makeBoard(b,task.board.grid,task.board.base,{draw:true});}
+  else if(task.fig)box.appendChild(el('div',{cls:'figrow'},task.fig));}
+
+/* ---------- Kompetenzen ---------- */
+const AREAS={A:'Strecke, Strahl, Gerade und Abstand',B:'Koordinatensystem',C:'Ebene Figuren: Quadrat, Rechteck, Parallelogramm',D:'Körper',E:'Netze von Körpern'};
+const COMPS=[
+ {id:'a1',area:'A',nr:2,name:'Strecke, Strahl und Gerade unterscheiden'},
+ {id:'a2',area:'A',nr:1,name:'Längen von Strecken und Abstände messen'},
+ {id:'a3',area:'A',nr:1,name:'Parallele und senkrechte Geraden erkennen (∥, ⊥)'},
+ {id:'a4',area:'A',nr:2,name:'Parallele und senkrechte Geraden zeichnen'},
+ {id:'b1',area:'B',nr:4,name:'Koordinaten von Punkten ablesen'},
+ {id:'b2',area:'B',nr:4,name:'Punkte in ein Koordinatensystem einzeichnen'},
+ {id:'b3',area:'B',nr:4,name:'Vierecke im Koordinatensystem ergänzen',erh:'Parallelogramm im Koordinatensystem'},
+ {id:'c1',area:'C',nr:5,name:'Quadrat, Rechteck und Parallelogramm erkennen'},
+ {id:'c2',area:'C',nr:5,name:'Eigenschaften von Vierecken nennen',erh:'Eigenschaften des Parallelogramms'},
+ {id:'d1',area:'D',nr:6,name:'Körper erkennen, benennen und von ebenen Figuren unterscheiden'},
+ {id:'d2',area:'D',nr:6,name:'Ecken, Kanten und Flächen von Körpern angeben',erh:'Ecken, Kanten und Flächen von Prisma und Pyramide'},
+ {id:'d3',area:'D',nr:7,name:'Schrägbilder von Körpern erkennen und zeichnen',onlyErh:true,erh:'Schrägbilder'},
+ {id:'e1',area:'E',nr:8,name:'Netze von Körpern zuordnen und ein Quadernetz ergänzen',erh:'Netze von Prisma, Pyramide, Zylinder und Kegel'},
+ {id:'e2',area:'E',nr:9,name:'Würfelnetze erkennen und gegenüberliegende Flächen finden'},
+];
+const TRAIN={1:'Buch S. 110/111 Nr. 1, 2, 3 · S. 115 Nr. 3, 5a/c · S. 116 Nr. 2 · S. 117 Nr. 1 · S. 119 Nr. 1',2:'Arbeitsblatt „Strecke, Strahl, Gerade und Abstand“',4:'Buch S. 119 Nr. 2',5:'Buch S. 196/197 Nr. 1, 2 · Arbeitsblatt „Quadrat, Rechteck, Parallelogramm“',6:'Material M1',7:'Material M1',8:'Material M1',9:'Material M1'};
+const compById=id=>COMPS.find(c=>c.id===id);
+
+/* ---------- Standortbestimmung ---------- */
+const TEST_CORE=[
+ {c:'a1',g:()=>G.a1(2)},{c:'a1',g:()=>G.a1(3,'explain')},
+ {c:'a2',g:()=>G.a2(2,'len')},{c:'a2',g:()=>G.a2(2,'abst')},
+ {c:'a3',g:()=>G.a3(2),extra:true},
+ {c:'a4',g:()=>G.a4(2,'par')},{c:'a4',g:()=>G.a4(2,'perp')},
+ {c:'b1',g:()=>G.b1(2),extra:true},{c:'b2',g:()=>G.b2(2)},{c:'b3',g:()=>G.b3(2)},
+ {c:'c1',g:()=>G.c1(2)},{c:'c2',g:()=>G.c2(2,'table'),extra:true},{c:'c2',g:()=>qrTask(QR_TASKS[0])},
+ {c:'d1',g:()=>G.d1(2,'name')},{c:'d1',g:()=>G.d1(2,'explain')},{c:'d2',g:()=>G.d2(2)},
+ {c:'e1',g:()=>G.e1(2,'cuboid')},{c:'e2',g:()=>G.e2(2,'nets'),extra:true},{c:'e2',g:()=>G.e2(3,'opp')},
+];
+const TEST_ERH=[
+ {c:'b3',g:()=>G.b3(3),erh:true},{c:'c2',g:()=>G.c2(3,'table'),erh:true},{c:'d2',g:()=>G.d2(3),erh:true},{c:'d3',g:()=>G.d3(3),erh:true},{c:'e1',g:()=>G.e1(3,'match'),erh:true},
+];
+const MAX_EXTRA=4;
+const T={state:'intro',queue:[],idx:0,results:[],extraUsed:0,erhDecided:false,erhDone:false,inp:null,task:null};
+function testReset(){T.state='intro';T.queue=TEST_CORE.map(q=>({...q}));T.idx=0;T.results=[];T.extraUsed=0;T.erhDecided=false;T.erhDone=false;}
+testReset();
+let dirty=false;
+function plannedTotal(){return T.queue.length;}
+
+function showTest(){
+  const S=$('#sec-test');S.innerHTML='';
+  if(T.state==='intro'){
+    S.appendChild(el('div',{cls:'card'},`<h1>Standortbestimmung</h1>
+    <p>Hier findest du heraus, was du schon sicher kannst und was du noch üben solltest.</p>
+    <ul><li>Es gibt <b>${TEST_CORE.length} Aufgaben</b> im Grundteil. Das dauert etwa 30 bis 40 Minuten.</li>
+    <li>Danach kannst du freiwillig einen <b>Zusatzteil ★★★/★★★★</b> mit ${TEST_ERH.length} Aufgaben machen.</li>
+    <li>Während der Standortbestimmung siehst du <b>keine Lösungen</b>. Die bekommst du am Ende.</li>
+    <li>Wenn du eine Aufgabe nicht lösen kannst, tippe auf <b>„Das kann ich noch nicht“</b>. Das ist völlig in Ordnung!</li>
+    <li>Manchmal kommt nach einer Aufgabe eine zweite, ähnliche Aufgabe.</li>
+    <li>Halte Papier und Bleistift bereit. Du darfst nebenbei rechnen und skizzieren.</li></ul>
+    <div class="note">Deine Antworten werden nur in diesem Browserfenster gemerkt. Wenn du die Seite schließt oder neu lädst, sind sie weg.</div>`));
+    const c=S.lastChild;c.appendChild(el('button',{cls:'btn',onclick:()=>{T.state='run';dirty=true;nextTask();}},'Los geht’s'));
+    return;}
+  if(T.state==='askErh'){
+    const c=el('div',{cls:'card'},`<h1>Grundteil geschafft! 🎉</h1><p>Möchtest du noch den <b>Zusatzteil ★★★/★★★★</b> machen? Er hat ${TEST_ERH.length} Aufgaben zu Parallelogramm, Prisma, Pyramide, Schrägbildern und weiteren Netzen.</p><p>Wenn du ihn auslässt, steht bei diesen Themen in deiner Checkliste „nicht bearbeitet“.</p>`);
+    c.appendChild(el('button',{cls:'btn',onclick:()=>{T.erhDecided=true;T.queue.push(...TEST_ERH.map(q=>({...q})));T.state='run';nextTask();}},'Ja, Zusatzteil machen'));
+    c.appendChild(el('button',{cls:'btn sec',onclick:()=>{T.erhDecided=true;finishTest();}},'Nein, zur Checkliste'));
+    S.appendChild(c);return;}
+  if(T.state==='done'){S.appendChild(el('div',{cls:'card'},'<h1>Standortbestimmung abgeschlossen</h1><p>Deine persönliche Checkliste ist fertig.</p>'));
+    S.lastChild.appendChild(el('button',{cls:'btn',onclick:()=>go('check')},'Zur Checkliste'));
+    S.lastChild.appendChild(el('button',{cls:'btn sec',onclick:()=>{testReset();showTest();}},'Neue Standortbestimmung starten'));return;}
+  // Aufgabe
+  const q=T.queue[T.idx];const total=T.queue.length;const coreN=TEST_CORE.length;
+  const card=el('div',{cls:'card'});
+  const isErh=!!q.erh;
+  card.appendChild(el('div',{},`<b>Aufgabe ${T.idx+1} von ${total}</b>${q.isExtra?'<span class="tag">Zusatzaufgabe</span>':''}${isErh?'<span class="tag">Zusatzteil ★★★/★★★★</span>':''}`));
+  const pr=el('div',{cls:'progress'},`<div style="width:${Math.round(100*T.idx/total)}%"></div>`);card.appendChild(pr);
+  card.appendChild(el('div',{cls:'tr'},`Thema: ${compById(q.c).name}`));
+  const tb=el('div');taskHead(T.task,tb);card.appendChild(tb);
+  const ib=el('div');card.appendChild(ib);
+  const warn=el('div',{cls:'warnempty hidden'},'Bitte gib eine Antwort ein oder tippe auf „Das kann ich noch nicht“.');
+  T.inp=renderInput(T.task,ib,()=>warn.classList.add('hidden'));
+  if(T.task.input.type==='self'){} // kommt im Test nicht vor
+  card.appendChild(warn);
+  const act=el('div',{cls:'actions'});
+  act.appendChild(el('button',{cls:'btn',onclick:()=>{if(T.inp.empty()){warn.classList.remove('hidden');return;}submit(false);}},'Antwort abgeben und weiter'));
+  act.appendChild(el('button',{cls:'btn warn',onclick:()=>submit(true)},'Das kann ich noch nicht'));
+  card.appendChild(act);
+  S.appendChild(card);
+  window.scrollTo(0,0);
+}
+function nextTask(){
+  if(T.idx>=T.queue.length){
+    if(!T.erhDecided){T.state='askErh';showTest();return;}
+    finishTest();return;}
+  const q=T.queue[T.idx];T.task=q.g();showTest();
+}
+function submit(skip){
+  const q=T.queue[T.idx];let ans=null,ok=false;
+  if(!skip){const a=T.inp.ans;ans=Array.isArray(a)?JSON.parse(JSON.stringify(a)):a;ok=checkAnswer(T.task,ans).ok;}
+  T.results.push({c:q.c,erh:!!q.erh,isExtra:!!q.isExtra,task:T.task,ans,skip,ok});
+  if(q.extra&&!ok&&T.extraUsed<MAX_EXTRA){T.extraUsed++;T.queue.splice(T.idx+1,0,{c:q.c,g:q.g,isExtra:true});}
+  T.idx++;nextTask();
+}
+const STAGES=[
+  {key:'blume',img:'PLANT4',txt:'Ich habe es geschafft.',cls:'s-green',rule:'Du hast alle Aufgaben zu dieser Kompetenz richtig gelöst.'},
+  {key:'pflanze',img:'PLANT3',txt:'Ich bin fast am Ziel.',cls:'s-orange',rule:'Du hast mindestens eine Aufgabe richtig gelöst, aber nicht alle. Das gilt auch, wenn erst die Zusatzaufgabe richtig war.'},
+  {key:'keimling',img:'PLANT2',txt:'Ich bin auf dem Weg.',cls:'s-orange',rule:'Du hast die Aufgaben bearbeitet, aber noch keine richtig gelöst.'},
+  {key:'samen',img:'PLANT1',txt:'Ich fange gerade an.',cls:'s-red',rule:'Du hast „Das kann ich noch nicht“ gewählt und keine Aufgabe zu dieser Kompetenz richtig gelöst.'},
+];
+function evalComp(id,erh){
+  const rs=T.results.filter(r=>r.c===id&&r.erh===erh);if(!rs.length)return null;
+  const nOk=rs.filter(r=>r.ok).length;
+  if(nOk===rs.length)return STAGES[0];
+  if(nOk>0)return STAGES[1];
+  if(rs.some(r=>r.skip))return STAGES[3];
+  return STAGES[2];
+}
+function finishTest(){T.state='done';go('check');}
+function stageHTML(s,small=false){if(!s)return '<span class="s-grey">nicht bearbeitet</span>';return `<div class="stage"><img src="${PLANTS[s.img]}" alt="${s.key}" style="height:${small?48:60}px"><div class="${s.cls}">${s.txt}</div></div>`;}
+
+function showCheck(){
+  const S=$('#sec-check');S.innerHTML='';
+  if(T.state!=='done'){S.appendChild(el('div',{cls:'card'},'<h1>Persönliche Checkliste</h1><p>Die Checkliste erscheint, wenn du die Standortbestimmung abgeschlossen hast.</p>'));S.lastChild.appendChild(el('button',{cls:'btn',onclick:()=>go('test')},'Zur Standortbestimmung'));return;}
+  const name=$('#nameInput').value.trim();
+  const d=new Date();const date=d.toLocaleDateString('de-DE');
+  let h=`<h1>Meine Checkliste: Körper und ebene Figuren</h1><p><b>Name:</b> ${name?esc(name):'_______________________'} &nbsp;&nbsp; <b>Datum:</b> ${date}</p>
+  <div class="info">Diese Checkliste ist eine <b>Übungsempfehlung und keine Note</b>. Ein kurzer Test kann nicht genau zeigen, was du kannst. Nutze sie, um zu entscheiden, womit du beim Üben anfängst.</div>`;
+  const areas=[...new Set(COMPS.map(c=>c.area))];
+  h+='<div id="cltables"></div>';
+  const c=el('div',{cls:'card'},h);S.appendChild(c);
+  const tables=c.querySelector('#cltables');
+  areas.forEach(a=>{tables.appendChild(el('h3',{},AREAS[a]));const t=el('table',{cls:'cl'});
+    t.innerHTML='<tr><th style="width:40%">Das muss ich können …</th><th>So stehe ich (Grundteil)</th><th>Zusatzteil ★★★/★★★★</th><th class="noprint">Üben</th></tr>';
+    COMPS.filter(cc=>cc.area===a).forEach(cc=>{const tr=el('tr');
+      tr.appendChild(el('td',{},`${cc.name}<div class="tr">Checkliste Nr. ${cc.nr} · Training: ${TRAIN[cc.nr]}</div>`));
+      tr.appendChild(el('td',{},cc.onlyErh?'<span class="s-grey">nur ★★★/★★★★</span>':stageHTML(evalComp(cc.id,false))));
+      tr.appendChild(el('td',{},cc.erh?`<div class="tr">${cc.erh}</div>`+stageHTML(evalComp(cc.id,true),true):'<span class="s-grey">–</span>'));
+      const td=el('td',{cls:'noprint'});td.appendChild(el('button',{cls:'btn small',onclick:()=>openPractice(cc.id)},'Jetzt üben'));tr.appendChild(td);
+      t.appendChild(tr);});
+    tables.appendChild(t);});
+  c.appendChild(el('h3',{},'So wurde eingestuft'));
+  c.appendChild(el('div',{},'<table class="cl">'+STAGES.map(s=>`<tr><td style="width:140px">${stageHTML(s,true)}</td><td>${s.rule}</td></tr>`).join('')+'</table><p class="tr">Zu jeder Kompetenz gab es eine oder zwei Aufgaben. Bei manchen Kompetenzen kam nach einer falschen Antwort eine Zusatzaufgabe. Eine Aufgabe zählt nur als richtig, wenn alle Teile richtig sind.</p>'));
+  c.appendChild(el('h3',{},'Fachwörter'));
+  c.appendChild(el('p',{cls:'tr'},FACHWOERTER));
+  const act=el('div',{cls:'actions noprint'});
+  act.appendChild(el('button',{cls:'btn',onclick:()=>window.print()},'Drucken oder als PDF speichern'));
+  act.appendChild(el('button',{cls:'btn sec',onclick:()=>{rv.classList.toggle('hidden');}},'Meine Antworten und die Lösungen ansehen'));
+  act.appendChild(el('button',{cls:'btn sec',onclick:()=>{testReset();go('test');}},'Neue Standortbestimmung'));
+  c.appendChild(act);
+  c.appendChild(el('p',{cls:'tr noprint'},'Tipp zum PDF: Wähle im Druckfenster als Drucker „Als PDF sichern“ bzw. „Microsoft Print to PDF“. Auf dem iPad: Teilen → Drucken, dann mit zwei Fingern auf die Vorschau zoomen und teilen.'));
+  const rv=el('div',{cls:'card hidden noprint'});S.appendChild(rv);
+  rv.appendChild(el('h2',{},'Deine Antworten und die Lösungen'));
+  T.results.forEach((r,i)=>{const it=el('div',{cls:'review-item'});
+    it.appendChild(el('div',{},`<b>Aufgabe ${i+1}</b>${r.isExtra?' <span class="tag">Zusatzaufgabe</span>':''}${r.erh?' <span class="tag">★★★/★★★★</span>':''} – ${compById(r.c).name} – ${r.ok?'<span class="s-green">richtig</span>':r.skip?'<span class="s-red">noch nicht gekonnt</span>':'<span class="s-orange">noch nicht richtig</span>'}`));
+    const tb=el('div');taskHead(r.task,tb,false);
+    if(r.task.input.type==='matrix'&&r.task.input.rows.some(x=>x.fig)){tb.appendChild(el('div',{cls:'figrow'},r.task.input.rows.map(x=>figBox(x.fig,x.label)).join('')));}
+    it.appendChild(tb);
+    it.appendChild(el('div',{cls:'fb hint'},`<b>Deine Antwort:</b><br>${answerText(r.task,r.skip?null:r.ans)}`));
+    it.appendChild(el('div',{cls:'fb sol'},`<b>Lösungsweg:</b>${solutionHTML(r.task)}`));
+    rv.appendChild(it);});
+}
+
+/* ---------- Übungsbereich ---------- */
+const P={comp:'a1',level:2,task:null,inp:null,stepN:0,solved:0,tried:0};
+function openPractice(id){P.comp=id;const c=compById(id);if(c.onlyErh&&P.level<3)P.level=3;P.task=null;go('practice');}
+function showPractice(){
+  const S=$('#sec-practice');S.innerHTML='';
+  const lay=el('div',{cls:'pr-layout'});
+  const left=el('div',{cls:'card'});left.appendChild(el('h2',{},'Was möchtest du üben?'));
+  const list=el('div',{cls:'complist'});
+  let lastA=null;COMPS.forEach(c=>{if(c.area!==lastA){list.appendChild(el('div',{cls:'area-h'},AREAS[c.area]));lastA=c.area;}
+    list.appendChild(el('button',{cls:c.id===P.comp?'on':'',onclick:()=>{P.comp=c.id;if(c.onlyErh&&P.level<3)P.level=3;P.task=null;showPractice();}},c.name+(c.onlyErh?' <span class="tag">★★★/★★★★</span>':'')));});
+  left.appendChild(list);
+  const right=el('div',{cls:'card'});
+  const comp=compById(P.comp);
+  right.appendChild(el('h2',{},comp.name));
+  const lv=el('div',{cls:'lvl'});
+  [1,2,3,4].forEach(L=>{const dis=comp.onlyErh&&L<3;lv.appendChild(el('button',{cls:P.level===L?'on':'',disabled:dis?'disabled':null,title:dis?'Schrägbilder gibt es nur auf ★★★ und ★★★★.':'',onclick:()=>{P.level=L;P.task=null;showPractice();}},`<span class="st">${LVL[L].s}</span>${LVL[L].n}`));
+    if(!dis)lv.lastChild.removeAttribute('disabled');});
+  right.appendChild(lv);
+  if(!P.task){P.task=nextPracticeTask(P.comp,P.level);P.stepN=0;}
+  const task=P.task;
+  const tb=el('div');taskHead(task,tb);right.appendChild(tb);
+  const ib=el('div');right.appendChild(ib);
+  const fb=el('div');
+  P.inp=renderInput(task,ib,()=>{});
+  right.appendChild(fb);
+  const act=el('div',{cls:'actions'});
+  const show=(cls,html)=>{fb.innerHTML=`<div class="fb ${cls}">${html}</div>`;};
+  act.appendChild(el('button',{cls:'btn ok',onclick:()=>{
+    if(P.inp.empty()){show('no','Gib zuerst eine Antwort ein.'+(task.input.type==='tap'?' Tippe dazu in die Zeichnung.':'')+(task.input.type==='draw'?' Zeichne dazu eine Linie in die Zeichnung.':''));return;}
+    const a=P.inp.ans;const ans=Array.isArray(a)?JSON.parse(JSON.stringify(a)):a;const res=checkAnswer(task,ans);P.inp.mark(res);
+    if(res.self){show('sol',`<b>Vergleiche deine Zeichnung mit der Musterzeichnung:</b><div>${task.input.model}</div><b>Prüfe:</b><ul>${task.input.criteria.map(c=>`<li>${c}</li>`).join('')}</ul>Stimmt alles? Super! Sonst verbessere deine Zeichnung.`);return;}
+    P.tried++;if(res.ok){P.solved++;show('ok','✔ <b>Richtig!</b> '+pick(['Super gemacht!','Klasse!','Prima, weiter so!','Sehr gut!']));}
+    else{let m='<b>Noch nicht ganz.</b> '+res.msg;show('no',m);}
+  }},task.input.type==='self'?'Musterzeichnung zeigen':'Antwort prüfen'));
+  act.appendChild(el('button',{cls:'btn sec',onclick:()=>show('hint','💡 <b>Hinweis:</b> '+task.hint)},'Hinweis'));
+  act.appendChild(el('button',{cls:'btn sec',onclick:()=>{if(P.stepN<task.steps.length)P.stepN++;show('hint','<b>Lösungsschritte:</b><ol class="steps">'+task.steps.slice(0,P.stepN).map(s=>`<li>${s}</li>`).join('')+'</ol>'+(P.stepN>=task.steps.length?'<i>Das waren alle Schritte. Unter „Lösungsweg“ siehst du die ganze Lösung.</i>':''));}},'Nächster Schritt'));
+  act.appendChild(el('button',{cls:'btn sec',onclick:()=>show('sol','<b>Lösungsweg:</b>'+solutionHTML(task))},'Lösungsweg'));
+  act.appendChild(el('button',{cls:'btn',onclick:()=>{P.task=null;showPractice();}},'Neue Aufgabe'));
+  right.appendChild(act);
+  right.appendChild(el('div',{cls:'tr',style:'margin-top:.6rem'},`✔ ${P.solved}`));
+  lay.appendChild(left);lay.appendChild(right);S.appendChild(lay);
+}
+
+/* ---------- Navigation ---------- */
+const SECS=['start','test','check','practice','ref'];
+let cur='start';
+function go(s){cur=s;SECS.forEach(x=>{$('#sec-'+x).classList.toggle('hidden',x!==s);$('#sec-'+x).classList.toggle('printme',x===s&&x==='check');});
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  if(s==='test')showTest();if(s==='check')showCheck();if(s==='practice')showPractice();
+  window.scrollTo(0,0);}
+const $=q=>document.querySelector(q);
+window.addEventListener('beforeunload',e=>{if(dirty||T.results.length||P.tried){e.preventDefault();e.returnValue='';}});
+document.addEventListener('DOMContentLoaded',()=>{
+  const jw=document.getElementById('jsWarn');if(jw)jw.style.display='none';
+  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+  $('#nameInput').addEventListener('input',()=>{const v=$('#nameInput').value.trim();$('#helloName').textContent=v?`Hallo ${v}!`:'';});
+  $('#refBody').innerHTML=REF_HTML();
+  go('start');
+});
+
+/* Abwechslung im Übungsbereich: Aufgabenarten reihum, nie zweimal dieselbe Art direkt hintereinander */
+const ROT={};
+function kindOf(t){return t.kind||(t.input.type+'|'+t.text.replace(/<[^>]+>/g,'').replace(/[0-9,.|()]+/g,'').slice(0,40));}
+function nextPracticeTask(c,L){const key=c+L;let r=ROT[key];
+  if(!r){const ks=new Set();for(let i=0;i<120;i++)ks.add(kindOf(G[c](L)));r=ROT[key]={kinds:[...ks],queue:[],last:null};}
+  if(r.kinds.length<2)return G[c](L);
+  if(!r.queue.length){r.queue=shuffle(r.kinds);if(r.queue[0]===r.last)r.queue.push(r.queue.shift());}
+  const want=r.queue.shift();let t;for(let i=0;i<200;i++){t=G[c](L);if(kindOf(t)===want)break;}
+  r.last=kindOf(t);return t;}
+
+const FACHWOERTER='Ebene Figuren und Koordinatensystem: der Punkt, die Strecke, die Gerade, der Strahl, der Abstand, das Koordinatensystem, der Grundriss, das Rechteck, das Quadrat, das Parallelogramm, der rechte Winkel, parallel, senkrecht, die x-Achse, die y-Achse, die x-Koordinate, die y-Koordinate, der Ursprung. – Körper: der Körper, der Quader, der Würfel, das Prisma, der Kegel, der Zylinder, die Kugel, das Netz, das Schrägbild.';
+function REF_HTML(){
+  const g=Grid(8,3,20,8);
+  const mini=(type)=>{const W=200,H=50;let s=`<rect x="1" y="1" width="${W-2}" height="${H-2}" fill="#fff" stroke="#c9d6e3" stroke-dasharray="3 4"/>`;
+    const A=[60,25],B=[140,25];
+    if(type==='Strecke')s+=`<line x1="60" y1="25" x2="140" y2="25" class="ln"/>`;
+    if(type==='Strahl')s+=`<line x1="60" y1="25" x2="194" y2="25" class="ln"/>`;
+    if(type==='Gerade')s+=`<line x1="6" y1="25" x2="194" y2="25" class="ln"/>`;
+    s+=dot(...A)+dot(...B)+txt(60,11,'A')+txt(140,11,'B');return svgWrap(W,H,s);};
+  const k=KS(5,4,28);
+  return `<div class="ref-grid">
+  <div class="card"><h3>Strecke, Strahl, Gerade</h3>
+   ${mini('Strecke')}<p><b>Strecke <span class="ol">AB</span>:</b> Anfangspunkt und Endpunkt. Man kann sie messen.</p>
+   ${mini('Strahl')}<p><b>Strahl:</b> Anfangspunkt, aber kein Endpunkt. Nicht messbar.</p>
+   ${mini('Gerade')}<p><b>Gerade AB:</b> kein Anfangs- und kein Endpunkt. Nicht messbar.</p>
+   <p class="tr">In den Aufgaben gilt: Was bis zum Rand gezeichnet ist, geht unendlich weiter.</p></div>
+  <div class="card"><h3>Parallel und senkrecht</h3>
+   <p><b>g ∥ h</b> heißt: g ist parallel zu h. Parallele Geraden haben überall denselben Abstand und schneiden sich nie.</p>
+   <p><b>g ⊥ h</b> heißt: g ist senkrecht zu h. Sie bilden einen rechten Winkel (90°).</p>
+   <p><b>Abstand</b> eines Punktes von einer Geraden: der kürzeste Weg. Er steht senkrecht auf der Geraden. Du misst ihn mit dem Geodreieck.</p>
+   <p class="tr">So geht es mit dem Geodreieck (auch auf weißem Papier): <b>Parallele</b> – eine Hilfslinie auf g legen, entlang g verschieben, bis die Kante durch den Punkt geht, zeichnen. <b>Senkrechte</b> – die Mittellinie auf g legen, verschieben, bis die Kante durch den Punkt geht, zeichnen.</p></div>
+  <div class="card"><h3>Koordinatensystem</h3>${k.svg(k.pt(3,2,'P'))}
+   <p><b>P(3|2)</b>: zuerst <b>x</b> = 3 nach rechts, dann <b>y</b> = 2 nach oben.</p><p>Der <b>Ursprung</b> ist (0|0). Auf der y-Achse ist x = 0, auf der x-Achse ist y = 0.</p></div>
+  <div class="card"><h3>Vierecke</h3>
+   <table class="cl"><tr><th></th><th>Quadrat</th><th>Rechteck</th><th>Parallelo&shy;gramm ★★★</th></tr>
+   <tr><td>gegenüberliegende Seiten parallel</td><td>✔</td><td>✔</td><td>✔</td></tr>
+   <tr><td>gegenüberliegende Seiten gleich lang</td><td>✔</td><td>✔</td><td>✔</td></tr>
+   <tr><td>4 rechte Winkel</td><td>✔</td><td>✔</td><td>–</td></tr>
+   <tr><td>alle 4 Seiten gleich lang</td><td>✔</td><td>–</td><td>–</td></tr></table>
+   <p>Jedes Quadrat ist auch ein Rechteck. ★★★: Jedes Rechteck ist auch ein Parallelogramm.</p></div>
+  <div class="card"><h3>Körper</h3><div class="figrow">${['Würfel','Quader','Zylinder','Kegel','Kugel'].map(n=>figBox(BODY[n]({size:70}).replace(/width="\d+"/,'width="80"'),n)).join('')}</div>
+   <p class="tr">★★★: ${['Dreiecksprisma','Pyramide'].map(n=>n).join(', ')}</p>
+   <div class="figrow">${['Dreiecksprisma','Pyramide'].map(n=>figBox(BODY[n]({size:70}),n)).join('')}</div>
+   <p>Ein <b>Körper</b> ist räumlich, eine <b>ebene Figur</b> ist flach.</p>
+   <table class="cl"><tr><th></th><th>Ecken</th><th>Kanten</th><th>Flächen</th></tr><tr><td>Würfel, Quader</td><td>8</td><td>12</td><td>6</td></tr><tr><td>Dreiecksprisma ★★★</td><td>6</td><td>9</td><td>5</td></tr><tr><td>quadratische Pyramide ★★★</td><td>5</td><td>8</td><td>5</td></tr></table></div>
+  <div class="card"><h3>Schrägbild ★★★</h3>${body3D(...BOX(6,3,4),{size:120})}
+   <ul><li>Die vordere Fläche wird in wahrer Größe gezeichnet.</li><li>Kanten, die nach hinten laufen, werden schräg und verkürzt gezeichnet – so, wie ihr es im Unterricht gelernt habt.</li><li>Verdeckte Kanten werden <b>gestrichelt</b>.</li></ul></div>
+  <div class="card"><h3>Netze</h3><div class="figrow">${figBox(cellsFig([[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],22),'Würfelnetz')}${figBox(netFig('Quader'),'Quadernetz')}</div>
+   <ul><li>Ein Würfelnetz hat 6 gleich große Quadrate. Es gibt 11 verschiedene Würfelnetze.</li><li>Nie mehr als 4 Quadrate in einer Reihe, nie ein Block aus 2×2 Quadraten.</li><li>Flächen, die im Netz eine gemeinsame Kante haben, liegen am Würfel nebeneinander. In einer Reihe aus 3 Quadraten liegen die beiden äußeren <b>gegenüber</b>.</li><li>Quadernetz: Gegenüberliegende Flächen sind gleich groß. Boden und Deckel liegen auf verschiedenen Seiten des Streifens.</li></ul></div>
+  <div class="card"><h3>📐 Das digitale Geodreieck</h3><ul>
+   <li><b>Einblenden:</b> Knopf „📐 Geodreieck“.</li><li><b>Verschieben:</b> in die Mitte fassen und ziehen.</li><li><b>Drehen:</b> am gelben Knopf ziehen oder ⟲/⟳ (1° oder 15°) tippen.</li>
+   <li><b>Zeichnen:</b> an der langen Kante entlangziehen – die Linie liegt genau an der Kante. Außerhalb ziehst du eine gerade Linie, die an Gitterpunkten einrastet.</li>
+   <li><b>Parallele:</b> Eine gestrichelte Hilfslinie auf g legen, verschieben bis die Kante durch den Punkt geht, zeichnen.</li>
+   <li><b>Senkrechte / Abstand:</b> Die Mittellinie auf g legen, verschieben bis die Kante durch den Punkt geht, zeichnen bzw. ablesen.</li>
+   <li>Die Skala zeigt cm und mm.</li></ul></div>
+  <div class="card"><h3>Fachwörter</h3><p>${FACHWOERTER}</p></div>
+  </div>`;
+}
+
+/* ---------- Zeichenbrett mit digitalem Geodreieck ----------
+ makeBoard(container, grid, baseInner, opt) – grid: Grid(...) (2 Kästchen = 1 cm)
+ Bedienung: Geodreieck am Körper ziehen = verschieben, am Drehknopf ziehen = drehen.
+ Zeichnen: an der Kante des Geodreiecks entlang (wird exakt an der Kante gezogen) oder frei (gerade Linie, rastet an Gitterpunkten ein).
+*/
+const SVGNS='http://www.w3.org/2000/svg';
+function geoInner(Lh,cm){ // Lh = halbe Kantenlänge (svg-Einheiten), cm = Einheiten pro cm
+  let s=`<polygon points="${-Lh},0 ${Lh},0 0,${Lh}" fill="rgba(190,220,250,.55)" stroke="#2b5d8a" stroke-width="1.3"/>`;
+  const mm=cm/10,n=Math.round(Lh/mm);
+  for(let i=-n;i<=n;i++){const x=i*mm,len=i%10===0?11:i%5===0?7:4;s+=`<line x1="${x}" y1="0" x2="${x}" y2="${len}" stroke="#163a5c" stroke-width="${i%10===0?1.1:.7}"/>`;
+    if(i%10===0&&Math.abs(i)<n)s+=`<text x="${x}" y="19" font-size="8.5" text-anchor="middle" fill="#163a5c" font-family="Arial">${Math.abs(i/10)}</text>`;}
+  // Mittellinie (senkrecht zur Kante) und Hilfslinien parallel zur Kante
+  s+=`<line x1="0" y1="22" x2="0" y2="${Lh-6}" stroke="#163a5c" stroke-width="1" stroke-dasharray="3 3"/>`;
+  for(let k=1;k*cm/2<Lh-12;k++){const d=k/2,y=d*cm,hw=Lh-y-4;const full=k%2===0;s+=`<line x1="${-hw}" y1="${y}" x2="${hw}" y2="${y}" stroke="#2b5d8a" stroke-width="${full?.8:.5}" stroke-dasharray="${full?'3 3':'1.5 3'}" opacity=".85"/>`+(full?`<text x="${-hw+8}" y="${y-2}" font-size="7" fill="#2b5d8a" font-family="Arial">${d}</text>`:'');}
+  // Drehknopf
+  const hx=Lh*0.5,hy=Lh*0.22;
+  s+=`<g class="rothandle"><circle cx="${hx}" cy="${hy}" r="13" fill="#ffbf47" stroke="#8a5a00" stroke-width="1.5"/><path d="M${hx-6} ${hy-2}a6 6 0 1 1 3 6" fill="none" stroke="#5a3a00" stroke-width="1.8"/><path d="M${hx-9} ${hy-4}l3 4 3-4z" fill="#5a3a00"/></g>`;
+  return s;
+}
+function makeBoard(box,g,baseInner,opt={}){
+  const B={lines:[],geo:{on:false,x:g.W/2,y:g.H*0.3,a:0},Lh:4*2*g.c,cm:2*g.c,onChange:opt.onChange||(()=>{}),draw:opt.draw!==false};
+  const wrap=el('div',{cls:'board'});
+  const M=Math.round(g.c*2.5);wrap.innerHTML=`<svg class="fig boardsvg" viewBox="${-M} ${-M} ${g.W+2*M} ${g.H+2*M}" width="${g.W+2*M}" xmlns="http://www.w3.org/2000/svg"><rect x="${-M}" y="${-M}" width="${g.W+2*M}" height="${g.H+2*M}" fill="#fbfcfe"/><rect x="0" y="0" width="${g.W}" height="${g.H}" fill="#fff"/>${g.bg()}${baseInner}<g class="drawn"></g><g class="prev"></g><g class="geo" style="display:none"></g></svg>`;
+  const svg=wrap.querySelector('svg');svg.style.touchAction='none';
+  const gDrawn=svg.querySelector('.drawn'),gPrev=svg.querySelector('.prev'),gGeo=svg.querySelector('.geo');
+  gGeo.innerHTML=geoInner(B.Lh,B.cm);
+  const tools=el('div',{cls:'tools'});
+  const btn=(label,title,fn,cls='')=>{const b=el('button',{type:'button',cls:'tbtn '+cls,title,'aria-label':title,onclick:fn},label);tools.appendChild(b);return b;};
+  const tg=btn('📐 Geodreieck','Geodreieck ein- oder ausblenden',()=>{B.geo.on=!B.geo.on;if(B.geo.on){B.geo.x=g.W/2;B.geo.y=g.H*0.3;}upd();});
+  const rots=[btn('⟲ 15°','15 Grad nach links drehen',()=>rot(-15)),btn('⟲ 1°','1 Grad nach links drehen',()=>rot(-1)),btn('⟳ 1°','1 Grad nach rechts drehen',()=>rot(1)),btn('⟳ 15°','15 Grad nach rechts drehen',()=>rot(15))];
+  if(B.draw){btn('↶ Rückgängig','Letzte Linie löschen',()=>{B.lines.pop();redraw();B.onChange();});btn('🗑 Alles löschen','Alle Linien löschen',()=>{B.lines.length=0;redraw();B.onChange();});}
+  const help=el('div',{cls:'boardhelp',style:'display:none'},'<ul><li><b>📐</b> zeigt das Geodreieck.</li><li><b>Verschieben:</b> in die Mitte fassen.</li><li><b>Drehen:</b> gelber Knopf oder ⟲ ⟳.</li>'+(B.draw?'<li><b>Zeichnen:</b> an der Kante entlang ziehen.</li>':'')+'</ul>');
+  btn('❓ Hilfe','Hilfe ein- oder ausblenden',()=>{help.style.display=help.style.display==='none'?'':'none';},'helpbtn');
+  box.appendChild(wrap);box.appendChild(tools);box.appendChild(help);
+  function rot(d){B.geo.a=((B.geo.a+d)%360+360)%360;upd();}
+  function upd(){gGeo.style.display=B.geo.on?'':'none';gGeo.setAttribute('transform',`translate(${B.geo.x} ${B.geo.y}) rotate(${B.geo.a})`);
+    tg.classList.toggle('on',B.geo.on);rots.forEach(r=>r.disabled=!B.geo.on);}
+  const toLocal=(p)=>{const r=-B.geo.a*Math.PI/180,dx=p.x-B.geo.x,dy=p.y-B.geo.y;return{x:dx*Math.cos(r)-dy*Math.sin(r),y:dx*Math.sin(r)+dy*Math.cos(r)};};
+  const toWorld=(l)=>{const r=B.geo.a*Math.PI/180;return{x:B.geo.x+l.x*Math.cos(r)-l.y*Math.sin(r),y:B.geo.y+l.x*Math.sin(r)+l.y*Math.cos(r)};};
+  const lineSVG=(l,col='#1565c0')=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="${col}" stroke-width="2.6" stroke-linecap="round"/>`;
+  function redraw(){gDrawn.innerHTML=B.lines.map(l=>lineSVG(l)).join('');}
+  const snapGrid=p=>p; // ohne Karopapier kein Einrasten
+  let act=null;
+  svg.addEventListener('pointerdown',ev=>{ev.preventDefault();const p=svgPoint(svg,ev);try{svg.setPointerCapture(ev.pointerId);}catch(e){}
+    if(B.geo.on){const l=toLocal(p);const hx=B.Lh*0.5,hy=B.Lh*0.22;
+      if(Math.hypot(l.x-hx,l.y-hy)<17){act={t:'rot',a0:B.geo.a,ang0:Math.atan2(p.y-B.geo.y,p.x-B.geo.x)};return;}
+      const nearEdge=Math.abs(l.y)<14&&Math.abs(l.x)<=B.Lh+4;
+      if(B.draw&&nearEdge){act={t:'edge',x0:Math.max(-B.Lh,Math.min(B.Lh,l.x))};return;}
+      if(l.y>=0&&l.y<=B.Lh-Math.abs(l.x)){act={t:'move',dx:p.x-B.geo.x,dy:p.y-B.geo.y};return;}}
+    if(B.draw){act={t:'free',p0:snapGrid(p)};}
+  });
+  svg.addEventListener('pointermove',ev=>{if(!act)return;ev.preventDefault();const p=svgPoint(svg,ev);
+    if(act.t==='move'){B.geo.x=Math.max(-M,Math.min(g.W+M,p.x-act.dx));B.geo.y=Math.max(-M,Math.min(g.H+M,p.y-act.dy));upd();}
+    else if(act.t==='rot'){const a=Math.atan2(p.y-B.geo.y,p.x-B.geo.x);B.geo.a=Math.round(((act.a0+(a-act.ang0)*180/Math.PI)%360+360)%360);upd();}
+    else if(act.t==='edge'){const l=toLocal(p);const x1=Math.max(-B.Lh,Math.min(B.Lh,l.x));const a=toWorld({x:act.x0,y:0}),b=toWorld({x:x1,y:0});act.cur=[a.x,a.y,b.x,b.y];gPrev.innerHTML=lineSVG(act.cur,'#e07b00');}
+    else if(act.t==='free'){const q=snapGrid(p);act.cur=[act.p0.x,act.p0.y,q.x,q.y];gPrev.innerHTML=lineSVG(act.cur,'#e07b00');}
+  });
+  const end=ev=>{if(!act)return;if((act.t==='edge'||act.t==='free')&&act.cur&&Math.hypot(act.cur[2]-act.cur[0],act.cur[3]-act.cur[1])>g.c*0.6){B.lines.push(act.cur.map(v=>Math.round(v*10)/10));redraw();B.onChange();}
+    gPrev.innerHTML='';act=null;};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  upd();
+  // Linien in Kästchen-Koordinaten
+  B.gridLines=()=>B.lines.map(l=>[[(l[0]-g.pad)/g.c,(l[1]-g.pad)/g.c],[(l[2]-g.pad)/g.c,(l[3]-g.pad)/g.c]]);
+  return B;
+}
+/* Prüfung gezeichneter Linien (Kästchen-Koordinaten) */
+function drawnLineInfo(ln,Q,d){
+  const [a,b]=ln;const vx=b[0]-a[0],vy=b[1]-a[1],len=Math.hypot(vx,vy);if(len<0.5)return null;
+  const ux=vx/len,uy=vy/len,dl=Math.hypot(d[0],d[1]),dx=d[0]/dl,dy=d[1]/dl;
+  const distQ=Math.abs((Q[0]-a[0])*uy-(Q[1]-a[1])*ux);
+  const sinA=Math.abs(ux*dy-uy*dx),cosA=Math.abs(ux*dx+uy*dy);
+  return {distQ,angPar:Math.asin(Math.min(1,sinA))*180/Math.PI,angPerp:Math.asin(Math.min(1,cosA))*180/Math.PI,a,b,ux,uy,len};
+}
+
+
+</script>
+</body>
+</html>
